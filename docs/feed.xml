@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 07:56:09 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 07:34:45 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-11-29</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-11-29.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-11-29.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>今天这份榜单有一条主线：大家在给 AI Agent 装「手脚」和「流程」。光会聊天已经不够，得能按套路干活。你看，安全红队那套把 85 个技能打包成漏洞打法、CVE 链和报告模板；编码 Agent 被塞进一整套方法论，先问需求、写规格、出计划，再分子 Agent 干活。这些项目做法不一样，思路却一样：把人的经验固化成技能包，让 Agent 照着跑。 第二个信号是接口在统一。Cursor 出了官方插件规范和仓库，想做成 AI 编辑器的插件市场；Firecrawl 抓完网页顺手注册成 MCP server；AutoClip 也带 MCP。谁都想让自己的能力被 Agent 一句话调起来。港大那套更直</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-11-28</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-11-28.html</link>
