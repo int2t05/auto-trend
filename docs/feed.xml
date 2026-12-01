@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:31:54 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:12:00 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-01</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-01.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-01.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这批项目，大多在干同一件事：给 AI 编码 Agent 装技能、配手、立规矩。 一半是技能包。有人把 681 份漏洞报告拆成 85 个技能，有人把「先问清需求再动手」的开发流程打包，有人把 App Store 128 条拒审原因做成扫描脚本，挂进提交前的 hook。资深从业者的经验，正在变成可安装的文件。这背后是 Agent Skills 生态在爆发，技能成了新的分发单位。 另一半在给 Agent 接真实软件。CAD、LibreOffice、Obsidian 都被包了一层命令行壳，输出 JSON；Gmail、Salesforce、GitHub 进了 Cursor 官方插件市场；Firecr</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-11-30</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-11-30.html</link>
