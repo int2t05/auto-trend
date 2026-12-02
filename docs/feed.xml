@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 16:12:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:39:14 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-02</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-02.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-02.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这张榜，故事很集中：大家在给 Agent 修路搭桥，而不是再造一个模型。 第一类是经验打包。HackerOne 的 681 篇报告变成漏洞技能包，软件工程方法论变成自动触发的技能，画图变成一句大白话就出 HTML+SVG。Google Labs 也发了一套 Agent Skills。共同点是把老师傅的手感写成 Agent 能加载的文件。谁的技能库厚，谁的 Agent 就更能干活。 第二类是给 Agent 装手脚。CLI-Hub 给 CAD、3D、Office 套上结构化命令行，让 Agent 不用截图点鼠标。网页转 Markdown 喂给模型。十几个平台并行搜完，合成带引用的简报。都在解决</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-01</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-01.html</link>
