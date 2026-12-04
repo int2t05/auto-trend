@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 21:39:14 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 01:10:25 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-04</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-04.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-04.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的榜单看下来，主线只有一条：大家都在给 AI Agent 装手和眼。 一半项目本质是同一件事——把某个能力封装成 Agent 能直接调用的技能、插件或 MCP 服务。HackerOne 报告变成 Claude 技能，Google Stitch 拆成 16 个 Skills，Cursor 出了官方插件规范和合集，连画图、搜社交媒体、查 App 审核规则都做成了技能。潜台词很清楚：模型能力够用了，缺的是标准化接口。plugin.json 和 MCP 正在变成新的应用商店入口，谁定规范谁掌握分发。 第二条线是本地化。OpenVINO 因为 AI PC 升温，本地版 OpusClip 零订阅还内置</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-02</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-02.html</link>
