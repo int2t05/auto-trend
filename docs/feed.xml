@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 01:10:25 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:54:06 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-05</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-05.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-05.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这份榜单，一句话：Agent 正在从演示走向工程化。 第一个信号是标准化。Cursor 出了官方插件规范，一个 plugin.json 就能给编辑器加技能、接第三方服务。Chrome DevTools 出了官方 MCP，编码 Agent 能直接控制真实浏览器，查性能、看网络、调控制台。MCP 不再只是社区自己在折腾，正在变成官方标配。谁的工具能被 Agent 调用，谁就进入新的入口。 第二个信号是约束。Andrew Ng 团队的桌面 AI 同事，把审批分级、审计记录、沙箱做成架构的一部分，不再当作插件。Matt Pocock 的技能包，让 Agent 先问清需求再动手，再用 TDD 循环给</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-04</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-04.html</link>
