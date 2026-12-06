@@ -2,16 +2,20 @@ name: Daily Trending Report
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    - cron: "17 0 * * *"   # 主窗口：北京时间 08:17
+    - cron: "43 4 * * *"   # 兜底窗口：北京时间 12:43（防 GitHub 定时丢失）
   workflow_dispatch:
     inputs:
       report_date:
         description: "报告日期 (YYYY-MM-DD)，留空则为今天"
         required: false
 
-
 permissions:
   contents: write
+
+concurrency:
+  group: auto-trend-daily
+  cancel-in-progress: false
 
 jobs:
   generate-report:
@@ -21,14 +25,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      - name: Skip backup schedule if today already published
+        id: check
+        run: |
+          today="$(date -u +%F)"
+          if [[ "${GITHUB_EVENT_NAME}" == "schedule" && -f "docs/daily/${today}.md" ]]; then
+            echo "Daily report docs/daily/${today}.md already exists; skipping backup run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v7.1.0
+        if: steps.check.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: steps.check.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Run daily pipeline
+        if: steps.check.outputs.skip != 'true'
         env:
           PYTHONPATH: .
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
