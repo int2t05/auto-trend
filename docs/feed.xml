@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 07:54:06 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 07:40:56 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-06</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-06.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-06.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这份榜单基本能概括成一句话：大家都在给 AI 编码 Agent 修路。 第一条线是本地跑模型。oMLX、纯 C/C++ 推理引擎、桌面推理客户端、Unsloth 桌面版，干的是同一件事，把模型从云端拉回自己电脑。理由也一致：省订阅费，还有提示词缓存复用这种实打实的性能账。 第二条线是 MCP。Figma 官方出接入指南，Chrome 官方把 DevTools 包成 MCP，Cursor 自己搞插件市场。三件事指向同一个方向：Agent 怎么调外部工具，正从各家自定义走向统一接口。谁能被 Agent 调用，谁就进了生态。 第三条线是省钱和自托管。一个代理把 12 个编码 Agent 的请求转</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-05</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-05.html</link>
