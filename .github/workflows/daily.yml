@@ -3,7 +3,8 @@ name: Daily Trending Report
 on:
   schedule:
     - cron: "17 0 * * *"   # 主窗口：北京时间 08:17
-    - cron: "43 4 * * *"   # 兜底窗口：北京时间 12:43（防 GitHub 定时丢失）
+    - cron: "43 4 * * *"   # 兜底窗口一：北京时间 12:43
+    - cron: "23 11 * * *"  # 兜底窗口二：北京时间 19:23（低峰防丢调度）
   workflow_dispatch:
     inputs:
       report_date:
