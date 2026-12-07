@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 07:40:56 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 05:20:16 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-07</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-07.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-07.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的榜单几乎被同一件事占满：把大模型搬回自己的机器，再把接口做成通用插头。Strata、Mac 上的推理服务、Blackwell 引擎，都在做一键本地跑，还顺手兼容 OpenAI 和 Anthropic 的协议。谁都能接，Agent 不用改代码就能换后端。第二个共同点，是 Agent 从“会聊”转向“会干活，还得能自己验收”。Chrome DevTools 把调试和性能分析做成 MCP 和 CLI，编码 Agent 改完前端可以自己开浏览器看效果、读 trace。这是真痛点。过去 AI 写完代码，靠人来做验收。现在工具链在补这一环。第三，安全边界开始被认真对待。吴恩达团队的桌面同事搞审批分级</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-06</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-06.html</link>
@@ -26,6 +33,13 @@
       <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-04.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>今天的榜单看下来，主线只有一条：大家都在给 AI Agent 装手和眼。 一半项目本质是同一件事——把某个能力封装成 Agent 能直接调用的技能、插件或 MCP 服务。HackerOne 报告变成 Claude 技能，Google Stitch 拆成 16 个 Skills，Cursor 出了官方插件规范和合集，连画图、搜社交媒体、查 App 审核规则都做成了技能。潜台词很清楚：模型能力够用了，缺的是标准化接口。plugin.json 和 MCP 正在变成新的应用商店入口，谁定规范谁掌握分发。 第二条线是本地化。OpenVINO 因为 AI PC 升温，本地版 OpusClip 零订阅还内置</description>
+    </item>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-03</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-03.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-03.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
     </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-02</title>
