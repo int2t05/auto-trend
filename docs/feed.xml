@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 07 Dec 2026 05:20:16 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:39:25 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-08</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-08.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-08.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这份榜单，主线很清楚：模型往本地跑，Agent 往标准上靠。 先说本地推理，扎堆出现。C++ 引擎一键适配 Intel、AMD、Nvidia、Apple 四家后端。Blackwell 那台把显存放不下的 MoE 专家权重挪进系统内存。还有把专家摊到显存、内存、SSD 三层的，普通 Mac 和 PC 也能跑。Apple Silicon 那台干脆做成菜单栏服务，连续批处理加分层 KV 缓存。再加一个桌面应用，把运行、微调、导出、接 Agent 收进一处。结论很直白：不用集群，个人机器就能私有部署，甚至微调。接口还统一给了 OpenAI 和 Anthropic 兼容，换引擎不用改代码。 另一边，</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-07</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-07.html</link>
