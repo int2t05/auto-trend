@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:39:25 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:33:59 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-09</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-09.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-09.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天这份榜单，主线很清楚：大家不再忙着造新 Agent，转而给 Agent 配工具、配记忆、配沙箱。Chrome 官方把 DevTools 打包成 MCP 服务器，这是一记标志性动作。浏览器厂商开始主动给编码 Agent 开接口，让 Claude Code、Cursor 能看真实页面的性能 trace、网络和控制台。前端 Agent 以前是闭眼改代码，现在有了真眼睛。 第二件事是上下文焦虑已经落到实处。一个插件把 11 种编码 agent 的工具输出塞进 SQLite 全文索引，只回填命中片段，上下文体积中位数砍掉 99.4%。这不是炫技，是真被 token 账单和窗口长度逼出来的。长期记忆系</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-08</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-08.html</link>
