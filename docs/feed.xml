@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 11:33:59 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 01:37:08 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-10</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-10.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-10.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>这批项目看下来，路子很清楚：大模型正从云端往你桌上搬。推理引擎把 MoE 拆到显存、内存、SSD，普通 Mac 和 PC 也能跑；Unsloth 和几个桌面应用干脆免 Docker、免命令行，点开就用。门槛在往下掉。第二件事，Agent 的短板在被补。记忆系统解决&quot;只记不学&quot;，SQLite 索引把上下文砍掉 99%，编排壳把单次对话变成可回放流程。Claude Code、Codex 成了地基，上面长出一层层工具。开发者不再纠结模型本身，开始琢磨怎么让 agent 真正干活。第三，垂直场景落地。红队代理自动跑攻击链，冷邮件平台找客户发邮件，IM 机器人一套代码接十几个平台，都是把模型塞进具体活里</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-09</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-09.html</link>
