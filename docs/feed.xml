@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 10 Dec 2026 01:37:08 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 04:35:20 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-11</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-11.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-11.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>这批项目都指向同一个方向：AI 正从对话框搬到真正干活的地方。LangBot 把模型接入 Slack、微信、飞书，让它在群里直接做事；Salesforce 把平台开发流程封装成 Agent Skills，使 Claude Code 能直接生成应用并部署。这说明大厂也亲自入场了，Agent 不再只是玩具。 第二个趋势是记忆和技能。Nous 把任务经验沉淀成技能，并跨会话记住用户；Hindsight 用 retain/recall/reflect 三步存取。道理很简单：Agent 不能只回放聊天记录，得越用越会判断。 第三个趋势是省钱和降低门槛。Magnitude 把 MoE 分层放进显存、内存、</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-10</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-10.html</link>
