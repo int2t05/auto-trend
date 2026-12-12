@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 04:35:20 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 04:21:37 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-12</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-12.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-12.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>这批项目指向同一件事：Agent 正从演示走向实际干活，瓶颈也从模型能力转到成本和上下文。前几个项目都在省 token。把工具原始输出留在本地沙箱和 SQLite，只把片段喂进窗口。MiniMax Code 在沙箱里写代码批量调工具，声称省约 57%。Weave Router 按对话轮次分流模型，降本 40-70%。另一个信号是 Agent Skills 成了事实标准，同一份技能包能塞进 Claude Code、Codex 等 40 多种 Agent。Cloudflare 和 Salesforce 直接下场，把安全审计、Apex 开发流程封成技能。MCP 也在变成公共接口，连情报仪表盘都自带 </description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-11</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-11.html</link>
