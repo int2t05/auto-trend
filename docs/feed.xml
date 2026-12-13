@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 04:21:37 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 03:02:42 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-13</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-13.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-13.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>看下来，这批项目没几个在卷模型本身，都在给代理修路。第一条是省上下文、省钱：本地插件把工具输出挪出窗口，中位砍掉 99.4% 字节；Go 写的路由代理按请求挑模型，只换 endpoint 就省 40-70% 成本。第二条是接口统一：MCP 反复出现，情报仪表盘、工作台、工具接入都拿它当插座，AG-UI 这类协议也开始冒头。第三条是可审计、可自托管：渗透测试平台把每条发现绑到真实请求响应上，Cloudflare 把漏洞挖掘流水线拆成代理技能再加独立复核，还有项目专门治 AI 生成代码的臃肿。第四条是经验沉淀：Nous 的代理把每次任务写成可复用技能，越跑越顺手。另一头，闭源 AI bot 的开源</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-12</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-12.html</link>
