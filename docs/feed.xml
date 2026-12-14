@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 03:02:42 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 02:34:31 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-14</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-14.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-14.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天榜单上一半项目是给编码 Agent 打补丁的。有人把工具输出塞进本地 SQLite，长会话不再烧上下文窗口；有人给 Agent 立规矩，先翻仓库里现成的组件再动手写；还有人让它当安全审计员，按单元并行审全库，只报新增缺陷，每条发现过第二个 Agent 复核。共同点很清楚：Agent 会不会写代码已经不是问题，便不便宜、查不查得清、跑不跑得通 PoC 才是问题。 第二条线是“跑在自己机器上”。可离线运行的多智能体框架、单个 Go 二进制顶掉 Intercom 的自托管客服、一条命令探测显存给几百个开源模型配量化版本，说的是同一件事：受监管团队不想把数据送进云端 API。 MCP 反复出现。情</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-13</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-13.html</link>
