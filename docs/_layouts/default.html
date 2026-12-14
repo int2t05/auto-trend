@@ -10,8 +10,8 @@
     日报没有 frontmatter，标题与日期都从文件名（YYYY-MM-DD.md）取。
     body 是去掉 Markdown 里 h1 后的正文：页面标题由下面的 report-header 给出，避免出现两个 h1。
     ⭐ 是模型无关的固定字符，换成可排版的 ★，由样式上色。
-    旧日报的四个字段写成「标签: 正文」一行，与「亮点」「核心功能」的标签独占一行不一致；
-    下面把旧写法拆成标签段 + 正文段，六种字段写法统一。新日报由 renderer 直接按统一格式生成，不会命中。
+    六个字段的标签段统一加上 field-label 类，样式按类名定位：旧日报的四个字段写成「标签: 正文」一行，
+    先拆成标签段 + 正文段，再加类。新日报由 renderer 直接按统一格式生成，同样走加类这一步。
   {%- endcomment -%}
   {%- assign report_date = page.name | remove: '.md' -%}
   {%- assign daily_pages = site.pages | where_exp: "p", "p.path contains 'daily/'" | sort: "name" -%}
@@ -19,10 +19,12 @@
     {%- if dp.name == page.name -%}{%- assign issue_no = forloop.index -%}{%- endif -%}
   {%- endfor -%}
   {%- assign body = content | split: '</h1>' | last | replace: '⭐', '<span class="star" aria-hidden="true">★</span>' -%}
-  {%- assign body = body | replace: '<p><strong>适用场景</strong>: ', '<p><strong>适用场景</strong></p><p>' -%}
-  {%- assign body = body | replace: '<p><strong>竞品对比</strong>: ', '<p><strong>竞品对比</strong></p><p>' -%}
-  {%- assign body = body | replace: '<p><strong>成熟度</strong>: ', '<p><strong>成熟度</strong></p><p>' -%}
-  {%- assign body = body | replace: '<p><strong>趋势信号</strong>: ', '<p><strong>趋势信号</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>亮点</strong></p>', '<p class="field-label"><strong>亮点</strong></p>' -%}
+  {%- assign body = body | replace: '<p><strong>核心功能</strong></p>', '<p class="field-label"><strong>核心功能</strong></p>' -%}
+  {%- assign body = body | replace: '<p><strong>适用场景</strong>: ', '<p class="field-label"><strong>适用场景</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>竞品对比</strong>: ', '<p class="field-label"><strong>竞品对比</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>成熟度</strong>: ', '<p class="field-label"><strong>成熟度</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>趋势信号</strong>: ', '<p class="field-label"><strong>趋势信号</strong></p><p>' -%}
   <title>GitHub Trending 日报 · {{ report_date }} | {{ site.title }}</title>
   <meta name="description" content="{{ body | strip_html | normalize_whitespace | truncate: 150 | escape }}">
   {%- else -%}

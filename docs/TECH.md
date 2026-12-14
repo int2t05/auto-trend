@@ -195,7 +195,7 @@ GIT_USER_EMAIL   = <name>@users.noreply.github.com   # 可选，CI git 提交身
 | `docs/assets/index.js` | 首页日历 |
 | `docs/read-state.js` | 已读状态（localStorage 单一来源，键 `auto-trend-read`） |
 
-日报页的标题、日期、期号由模板从文件名（`YYYY-MM-DD.md`）得出，Markdown 里的 h1 不再输出。⭐ 在模板里统一换成 `★`，由样式上色。旧日报没有榜单表格、趋势观察在文末，页面按同一套样式照常显示；旧日报四个字段的「标签: 正文」行内写法在模板里拆成标签段 + 正文段，与其余两个字段统一。
+日报页的标题、日期、期号由模板从文件名（`YYYY-MM-DD.md`）得出，Markdown 里的 h1 不再输出。⭐ 在模板里统一换成 `★`，由样式上色。旧日报没有榜单表格、趋势观察在文末，页面按同一套样式照常显示；旧日报四个字段的「标签: 正文」行内写法在模板里拆成标签段 + 正文段，六个标签段统一加上 `field-label` 类，样式按类名定位。
 
 - **阅读工具栏**：字号 15–21px（默认 16）、行距三档、全部展开/折叠、恢复默认；通过 `--reading-scale` / `--reading-leading` 两个变量作用到正文，记在 localStorage（键 `auto-trend-reading`）；无 JS 时工具栏隐藏
 - **项目折叠**：每个项目连同内容收进 `<details>`，标题与星数行常显；默认折叠，记住「全部展开」的选择；点目录或链接带锚点时展开对应项目

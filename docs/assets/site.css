@@ -476,8 +476,9 @@ button, select { font: inherit; color: inherit; }
   color: var(--color-ink);
 }
 
-/* 六个字段的标签都独占一段：亮点、核心功能、适用场景、竞品对比、成熟度、趋势信号 */
-.report-body p:has(> strong:only-child) {
+/* 六个字段的标签段：亮点、核心功能、适用场景、竞品对比、成熟度、趋势信号。
+   模板给标签段加了 field-label 类；不用 :has(> strong:only-child)，那会把只含一个 <strong> 的普通段落（如概览的篇数）也算进去。 */
+.report-body .field-label {
   margin: 22px 0 8px;
   font-size: calc(var(--text-xs) * var(--reading-scale, 1));
   font-weight: 600;
