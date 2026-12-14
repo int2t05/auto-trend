@@ -40,7 +40,7 @@ def _fmt_stars(n) -> str:
 
 
 def _render_analysis_fields(analysis: dict) -> list[str]:
-    """渲染 7 字段公共部分。"""
+    """渲染 7 字段公共部分：标签独占一行，正文另起一段，六种字段写法统一。"""
     lines = []
 
     summary = analysis.get("summary", "")
@@ -48,40 +48,24 @@ def _render_analysis_fields(analysis: dict) -> list[str]:
         lines.append(f"> {_plain_markdown_text(summary)}")
         lines.append("")
 
-    highlights = analysis.get("highlights", [])
-    if highlights:
-        lines.append("**亮点**")
+    # (标签, 字段名, 是否列表)，顺序即页面上的顺序
+    for label, key, is_list in (
+        ("亮点", "highlights", True),
+        ("核心功能", "core_features", True),
+        ("适用场景", "use_cases", False),
+        ("竞品对比", "competitive_comparison", False),
+        ("成熟度", "maturity", False),
+        ("趋势信号", "trend_signal", False),
+    ):
+        value = analysis.get(key)
+        if not value:
+            continue
+        lines.append(f"**{label}**")
         lines.append("")
-        for h in highlights:
-            lines.append(f"- {_plain_markdown_text(h)}")
-        lines.append("")
-
-    core_features = analysis.get("core_features", [])
-    if core_features:
-        lines.append("**核心功能**")
-        lines.append("")
-        for f in core_features:
-            lines.append(f"- {_plain_markdown_text(f)}")
-        lines.append("")
-
-    use_cases = analysis.get("use_cases", "")
-    if use_cases:
-        lines.append(f"**适用场景**: {_plain_markdown_text(use_cases)}")
-        lines.append("")
-
-    competitive_comparison = analysis.get("competitive_comparison", "")
-    if competitive_comparison:
-        lines.append(f"**竞品对比**: {_plain_markdown_text(competitive_comparison)}")
-        lines.append("")
-
-    maturity = analysis.get("maturity", "")
-    if maturity:
-        lines.append(f"**成熟度**: {_plain_markdown_text(maturity)}")
-        lines.append("")
-
-    trend_signal = analysis.get("trend_signal", "")
-    if trend_signal:
-        lines.append(f"**趋势信号**: {_plain_markdown_text(trend_signal)}")
+        if is_list:
+            lines.extend(f"- {_plain_markdown_text(item)}" for item in value)
+        else:
+            lines.append(_plain_markdown_text(value))
         lines.append("")
 
     return lines

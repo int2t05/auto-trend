@@ -10,6 +10,8 @@
     日报没有 frontmatter，标题与日期都从文件名（YYYY-MM-DD.md）取。
     body 是去掉 Markdown 里 h1 后的正文：页面标题由下面的 report-header 给出，避免出现两个 h1。
     ⭐ 是模型无关的固定字符，换成可排版的 ★，由样式上色。
+    旧日报的四个字段写成「标签: 正文」一行，与「亮点」「核心功能」的标签独占一行不一致；
+    下面把旧写法拆成标签段 + 正文段，六种字段写法统一。新日报由 renderer 直接按统一格式生成，不会命中。
   {%- endcomment -%}
   {%- assign report_date = page.name | remove: '.md' -%}
   {%- assign daily_pages = site.pages | where_exp: "p", "p.path contains 'daily/'" | sort: "name" -%}
@@ -17,6 +19,10 @@
     {%- if dp.name == page.name -%}{%- assign issue_no = forloop.index -%}{%- endif -%}
   {%- endfor -%}
   {%- assign body = content | split: '</h1>' | last | replace: '⭐', '<span class="star" aria-hidden="true">★</span>' -%}
+  {%- assign body = body | replace: '<p><strong>适用场景</strong>: ', '<p><strong>适用场景</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>竞品对比</strong>: ', '<p><strong>竞品对比</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>成熟度</strong>: ', '<p><strong>成熟度</strong></p><p>' -%}
+  {%- assign body = body | replace: '<p><strong>趋势信号</strong>: ', '<p><strong>趋势信号</strong></p><p>' -%}
   <title>GitHub Trending 日报 · {{ report_date }} | {{ site.title }}</title>
   <meta name="description" content="{{ body | strip_html | normalize_whitespace | truncate: 150 | escape }}">
   {%- else -%}
@@ -71,6 +77,24 @@
         </div>
         <h1 class="report-title">{{ report_date }}</h1>
         <p class="report-meta">{% include weekday.liquid day=report_date %} · 第 {{ issue_no }} 期</p>
+        <div class="reading-toolbar" id="reading-toolbar" role="group" aria-label="阅读设置" hidden>
+          <div class="toolbar-group">
+            <span class="toolbar-label" id="reading-size-label">字号</span>
+            <button class="toolbar-btn" id="reading-smaller" type="button" aria-label="减小字号">A−</button>
+            <span class="toolbar-value" id="reading-size-value" aria-labelledby="reading-size-label">16</span>
+            <button class="toolbar-btn" id="reading-larger" type="button" aria-label="增大字号">A+</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label" id="reading-leading-label">行距</span>
+            <button class="toolbar-btn" type="button" data-leading="0.92" aria-pressed="false">紧凑</button>
+            <button class="toolbar-btn" type="button" data-leading="1" aria-pressed="true">标准</button>
+            <button class="toolbar-btn" type="button" data-leading="1.12" aria-pressed="false">宽松</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="toggle-all-repos" type="button">全部展开</button>
+            <button class="toolbar-btn" id="reading-reset" type="button" hidden>恢复默认</button>
+          </div>
+        </div>
       </header>
 
       <div class="report-body" id="report-body">{{ body }}</div>

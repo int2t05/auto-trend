@@ -84,7 +84,7 @@ Report details put projects absent from the previous 7 days first and recurring 
 
 The site itself serves as an RSS source (`/feed.xml`), providing a subscribable RSS link where each daily report is one item.
 
-The site is a static Jekyll page with no build step: the index shows the latest issue, a month calendar and recent excerpts; report pages have a table of contents and previous/next issue links. Read marks are supported too: toggle read/unread on any report page, and the calendar index dims read dates (state lives in browser localStorage, per device).
+The site is a static Jekyll page with no build step: the index shows the latest issue, a month calendar and recent excerpts; report pages have a reading toolbar (font size, line spacing), collapsible project entries, a table of contents and previous/next issue links. Read marks are supported too: toggle read/unread on any report page, and the calendar index dims read dates (state lives in browser localStorage, per device).
 
 ## Local Dev
 

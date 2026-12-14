@@ -188,6 +188,33 @@ def _repo(full_name, language="Python", stars_today=100, total_stars=1000):
     }
 
 
+def test_analysis_fields_share_one_format():
+    """七个字段写法统一：标签独占一行，正文另起一段，不出现「标签: 正文」的行内写法。"""
+    from scripts.renderer import render_daily_report
+
+    analysis = {
+        "summary": "一句话摘要",
+        "highlights": ["亮点一"],
+        "core_features": ["功能一"],
+        "use_cases": "适用场景正文",
+        "competitive_comparison": "竞品对比正文",
+        "maturity": "成熟度正文",
+        "trend_signal": "趋势信号正文",
+    }
+    report = render_daily_report(
+        report_date=date(2026, 12, 14),
+        repos=[_repo("alice/cooltool")],
+        analyses={"alice/cooltool": analysis},
+        trend_summary="test",
+    )
+
+    for label in ("亮点", "核心功能", "适用场景", "竞品对比", "成熟度", "趋势信号"):
+        assert f"**{label}**\n\n" in report
+        assert f"**{label}**:" not in report
+    for key in ("use_cases", "competitive_comparison", "maturity", "trend_signal"):
+        assert f"\n\n{analysis[key]}\n" in report
+
+
 def test_trend_summary_appears_once_before_ranking():
     """趋势观察只出现一次，且排在榜单与项目详情之前。"""
     from scripts.renderer import render_daily_report
