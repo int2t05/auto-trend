@@ -257,4 +257,64 @@
       }
     });
   }
+
+  // ── 左右栏拖拽调宽：双击恢复默认，宽度写入 localStorage ──
+  (function setupRailResize() {
+    var root = document.documentElement;
+    function attach(rail, side, cssVar, storageKey, defaultWidth) {
+      if (!rail) return;
+      var MIN = 140;
+      var MAX = 380;
+      var clamp = function (v) { return Math.max(MIN, Math.min(MAX, Math.round(v))); };
+      var apply = function (v) { root.style.setProperty(cssVar, clamp(v) + 'px'); };
+
+      try {
+        var saved = Number(localStorage.getItem(storageKey));
+        if (saved >= MIN && saved <= MAX) apply(saved);
+      } catch (e) {}
+
+      var handle = document.createElement('div');
+      handle.className = 'rail-resizer rail-resizer--' + side;
+      handle.setAttribute('role', 'separator');
+      handle.setAttribute('aria-orientation', 'vertical');
+      handle.title = '拖动调整宽度，双击恢复默认';
+      rail.appendChild(handle);
+
+      handle.addEventListener('dblclick', function () {
+        apply(defaultWidth);
+        try { localStorage.removeItem(storageKey); } catch (e) {}
+      });
+
+      handle.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        var startX = e.clientX;
+        var startW = rail.getBoundingClientRect().width;
+        handle.classList.add('is-dragging');
+        document.body.classList.add('is-resizing-rail');
+        handle.setPointerCapture(e.pointerId);
+
+        var onMove = function (ev) {
+          var dx = ev.clientX - startX;
+          apply(side === 'left' ? startW + dx : startW - dx);
+        };
+        var onUp = function () {
+          handle.classList.remove('is-dragging');
+          document.body.classList.remove('is-resizing-rail');
+          handle.removeEventListener('pointermove', onMove);
+          handle.removeEventListener('pointerup', onUp);
+          handle.removeEventListener('pointercancel', onUp);
+          try {
+            localStorage.setItem(storageKey, String(Math.round(rail.getBoundingClientRect().width)));
+          } catch (err) {}
+        };
+        handle.addEventListener('pointermove', onMove);
+        handle.addEventListener('pointerup', onUp);
+        handle.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    attach(document.querySelector('.rail-left'), 'left', '--rail-left', 'at-rail-left', 196);
+    attach(document.querySelector('.rail-right'), 'right', '--rail-right', 'at-rail-right', 196);
+  })();
 })();
