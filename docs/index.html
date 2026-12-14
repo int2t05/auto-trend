@@ -1,431 +1,80 @@
 ---
 layout: default
-title: 日报索引
+title: GitHub Trending 日报
 permalink: /
 ---
+{%- comment -%}
+  日期列表以 site.pages 为准（构建时一定有），摘要、篇数、语言分布来自 _data/reports.json。
+  数据文件缺失或落后时，latest / dp_report 为空，各处按「只有日期」降级显示。
+{%- endcomment -%}
+{%- assign daily_pages = site.pages | where_exp: "p", "p.path contains 'daily/'" | sort: "name" | reverse -%}
+{%- assign latest_page = daily_pages | first -%}
+{%- assign latest_date = latest_page.name | remove: '.md' -%}
+{%- assign reports = site.data.reports -%}
+{%- if reports -%}{%- assign latest = reports | where: "date", latest_date | first -%}{%- endif -%}
 
-{% assign report_count = 0 %}
-{% for p in site.pages %}{% if p.path contains 'daily/' %}{% assign report_count = report_count | plus: 1 %}{% endif %}{% endfor %}
-
-<div class="hero">
-  <p class="hero-kicker">每日自动分析</p>
+<section class="hero">
+  <p class="hero-kicker">GitHub Trending · 每日自动分析</p>
   <h1 class="hero-title">GitHub Trending 日报</h1>
-  <p class="hero-desc">LLM 驱动的 GitHub Trending 项目深度分析，每日自动发布。已生成 <strong>{{ report_count }}</strong> 期日报。</p>
-</div>
+  <p class="hero-desc">每天抓取 GitHub Trending 榜单，逐个项目解读亮点、适用场景与趋势信号，再写一段当天的趋势观察。已生成 <strong>{{ daily_pages | size }}</strong> 期。</p>
+</section>
 
-<div class="section-label">选择日期</div>
+{%- if latest_page -%}
+<article class="card latest">
+  <p class="latest-kicker">最新一期</p>
+  <h2 class="latest-title"><a href="{{ latest_page.url | relative_url }}">{{ latest_date }}</a></h2>
+  <p class="latest-meta">{% include weekday.liquid day=latest_date %}{% if latest.count > 0 %} · {{ latest.count }} 个项目{% endif %}</p>
+  {%- if latest.languages.size > 0 -%}
+  <ul class="latest-langs">
+    {%- for lang in latest.languages -%}
+    <li>{{ lang.name }} <span>{{ lang.count }}</span></li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+  {%- if latest.excerpt -%}
+  <p class="latest-excerpt">{{ latest.excerpt | escape }}</p>
+  {%- endif -%}
+  <span class="latest-cta" aria-hidden="true">阅读本期 →</span>
+</article>
+{%- endif -%}
+
+<div class="index-columns">
+  <section class="card calendar" aria-labelledby="cal-heading">
+    <h2 class="section-title" id="cal-heading">选择日期</h2>
+    <div class="cal-header">
+      <button class="cal-nav" id="cal-prev" type="button" aria-label="上一月">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4 6 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <select id="cal-month" class="cal-select" aria-label="选择月份"></select>
+      <button class="cal-nav" id="cal-next" type="button" aria-label="下一月">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="cal-weekdays" aria-hidden="true">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+    <div class="cal-grid" id="cal-grid" data-base="{{ '/daily/' | relative_url }}"></div>
+    <div class="cal-legend">
+      <span class="legend-item"><i class="legend-swatch swatch-unread"></i>未读</span>
+      <span class="legend-item"><i class="legend-swatch swatch-read"></i>已读</span>
+      <span class="legend-item"><i class="legend-swatch swatch-today"></i>今天</span>
+      <button class="legend-action" id="mark-all-read" type="button">全部标为已读</button>
+    </div>
+  </section>
+
+  <section class="card recent" aria-labelledby="recent-heading">
+    <h2 class="section-title" id="recent-heading">近期日报</h2>
+    <ol class="recent-list">
+      {%- for dp in daily_pages limit: 10 -%}
+      {%- assign dp_date = dp.name | remove: '.md' -%}
+      {%- if reports -%}{%- assign dp_report = reports | where: "date", dp_date | first -%}{%- endif -%}
+      <li><a href="{{ dp.url | relative_url }}" data-date="{{ dp_date }}"><time datetime="{{ dp_date }}">{{ dp_date }}</time><span class="recent-excerpt">{{ dp_report.excerpt | default: '查看本期日报' | escape }}</span></a></li>
+      {%- endfor -%}
+    </ol>
+  </section>
+</div>
 
 <script>
   window.__reportDates = "{% for p in site.pages %}{% if p.path contains 'daily/' %}{{ p.name | replace: '.md', '' }},{% endif %}{% endfor %}".split(',').filter(Boolean);
 </script>
-<script src="{{ '/read-state.js' | relative_url }}"></script>
-
-<div class="calendar-card">
-  <div class="calendar-header">
-    <button class="cal-nav-btn" id="cal-prev" aria-label="上一月">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.25 13.5L6.75 9L11.25 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="cal-title">
-      <select id="cal-year" class="cal-select"></select>
-      <span class="cal-sep">年</span>
-      <select id="cal-month" class="cal-select"></select>
-      <span class="cal-sep">月</span>
-    </div>
-    <button class="cal-nav-btn" id="cal-next" aria-label="下一月">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6.75 13.5L11.25 9L6.75 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
-
-  <div class="calendar-weekdays">
-    <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-  </div>
-  <div class="calendar-grid" id="cal-grid"></div>
-
-  <div class="calendar-legend">
-    <span class="legend-dot"></span>
-    <span>未读</span>
-    <span class="legend-dot legend-read"></span>
-    <span>已读</span>
-    <span class="legend-dot legend-today"></span>
-    <span>今天</span>
-    <button class="legend-mark-all" id="mark-all-read" type="button">全部标为已读</button>
-  </div>
-</div>
-
-<style>
-  .hero {
-    margin-bottom: 48px;
-  }
-
-  .hero-kicker {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--primary);
-    margin-bottom: 12px;
-  }
-
-  .hero-title {
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.08;
-    color: var(--ink);
-    margin-bottom: 16px;
-  }
-
-  .hero-desc {
-    font-size: 17px;
-    line-height: 1.47;
-    color: var(--body-muted);
-    max-width: 460px;
-  }
-
-  .section-label {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--body-muted);
-    margin-bottom: 16px;
-    padding-bottom: 0;
-  }
-
-  .calendar-card {
-    max-width: 420px;
-    background: var(--canvas);
-    border: 1px solid var(--hairline);
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.04),
-      0 4px 16px rgba(0, 0, 0, 0.04);
-    transition: box-shadow 0.3s ease;
-  }
-
-  .calendar-card:hover {
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.04),
-      0 8px 32px rgba(0, 0, 0, 0.06);
-  }
-
-  .calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  .cal-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .cal-select {
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--canvas-parchment);
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 5px 10px;
-    cursor: pointer;
-    outline: none;
-    transition: all 0.15s ease;
-  }
-  .cal-select:hover { background: #ececee; }
-  .cal-select:focus {
-    border-color: var(--primary);
-    background: var(--canvas);
-    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
-  }
-
-  .cal-sep {
-    font-weight: 400;
-    color: var(--body-muted);
-    user-select: none;
-  }
-
-  .cal-nav-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--body-muted);
-    cursor: pointer;
-    transition: all 0.12s ease;
-  }
-  .cal-nav-btn:hover {
-    background: var(--canvas-parchment);
-    color: var(--ink);
-  }
-  .cal-nav-btn:active {
-    background: #ececee;
-    transform: scale(0.96);
-  }
-
-  .calendar-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    margin-bottom: 10px;
-  }
-  .calendar-weekdays span {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--body-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 6px 0;
-  }
-
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-  }
-
-  .cal-day {
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--body-muted);
-    border-radius: 10px;
-    cursor: default;
-    transition: all 0.15s ease;
-    text-decoration: none;
-    position: relative;
-  }
-
-  .cal-day.in-month {
-    color: var(--ink);
-  }
-
-  .cal-day.has-report {
-    color: var(--canvas);
-    background: var(--primary);
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 102, 204, 0.2);
-  }
-  .cal-day.has-report:hover {
-    background: #0055aa;
-    transform: scale(1.1);
-    box-shadow: 0 3px 12px rgba(0, 102, 204, 0.3);
-  }
-  .cal-day.has-report:active {
-    transform: scale(0.96);
-  }
-
-  /* 已读日报：弱化显示，去蓝底 */
-  .cal-day.has-report.is-read {
-    color: var(--body-muted);
-    background: var(--canvas-parchment);
-    font-weight: 400;
-    box-shadow: none;
-  }
-  .cal-day.has-report.is-read:hover {
-    background: #ececee;
-    box-shadow: none;
-  }
-
-  .cal-day.today {
-    box-shadow: inset 0 0 0 2px var(--primary);
-  }
-  .cal-day.today.has-report {
-    box-shadow: inset 0 0 0 2px var(--canvas), 0 0 0 3px var(--primary), 0 2px 8px rgba(0, 102, 204, 0.25);
-  }
-  .cal-day.today.has-report.is-read {
-    box-shadow: 0 0 0 2px var(--canvas), 0 0 0 3px var(--primary);
-  }
-
-  .cal-day.empty {
-    visibility: hidden;
-  }
-
-  .calendar-legend {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--divider-soft);
-    font-size: 12px;
-    color: var(--body-muted);
-    letter-spacing: -0.12px;
-  }
-
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 5px;
-    background: var(--primary);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .legend-dot.legend-read {
-    background: var(--hairline);
-  }
-
-  .legend-dot.legend-today {
-    background: var(--canvas);
-    box-shadow: inset 0 0 0 2px var(--primary);
-  }
-
-  .legend-mark-all {
-    margin-left: auto;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: -0.12px;
-    color: var(--body-muted);
-    background: var(--canvas);
-    border: 1px solid var(--hairline);
-    border-radius: 980px;
-    padding: 3px 10px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-  }
-
-  .legend-mark-all:hover {
-    color: var(--primary);
-    border-color: var(--primary);
-  }
-
-  @media (max-width: 480px) {
-    .hero-title {
-      font-size: 36px;
-    }
-    .calendar-card {
-      padding: 20px;
-      border-radius: 16px;
-    }
-    .cal-day {
-      font-size: 14px;
-      border-radius: 8px;
-    }
-    .calendar-grid {
-      gap: 3px;
-    }
-  }
-</style>
-
-<script>
-(function() {
-  var reportSet = new Set(window.__reportDates || []);
-  var grid = document.getElementById('cal-grid');
-  var yearSel = document.getElementById('cal-year');
-  var monthSel = document.getElementById('cal-month');
-  var prevBtn = document.getElementById('cal-prev');
-  var nextBtn = document.getElementById('cal-next');
-  var markAllBtn = document.getElementById('mark-all-read');
-
-  var now = new Date();
-  var curYear = now.getFullYear();
-  var curMonth = now.getMonth();
-  var todayStr = now.toISOString().slice(0, 10);
-
-  for (var y = 2026; y <= curYear + 1; y++) {
-    var opt = document.createElement('option');
-    opt.value = y;
-    opt.textContent = y;
-    yearSel.appendChild(opt);
-  }
-
-  for (var m = 1; m <= 12; m++) {
-    var opt = document.createElement('option');
-    opt.value = m - 1;
-    opt.textContent = m;
-    monthSel.appendChild(opt);
-  }
-
-  yearSel.value = curYear;
-  monthSel.value = curMonth;
-
-  function getReportUrl(dateStr) {
-    return '{{ "/daily/" | relative_url }}' + dateStr + '.html';
-  }
-
-  function render() {
-    var year = parseInt(yearSel.value);
-    var month = parseInt(monthSel.value);
-    var readSet = window.ReadState ? window.ReadState.load() : new Set();
-    grid.innerHTML = '';
-
-    var firstDay = new Date(year, month, 1);
-    var startDow = (firstDay.getDay() + 6) % 7;
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    for (var i = 0; i < startDow; i++) {
-      var cell = document.createElement('span');
-      cell.className = 'cal-day empty';
-      grid.appendChild(cell);
-    }
-
-    for (var d = 1; d <= daysInMonth; d++) {
-      var dateStr = year + '-' +
-        String(month + 1).padStart(2, '0') + '-' +
-        String(d).padStart(2, '0');
-
-      var cell;
-      if (reportSet.has(dateStr)) {
-        cell = document.createElement('a');
-        cell.href = getReportUrl(dateStr);
-        cell.className = 'cal-day in-month has-report';
-        if (readSet.has(dateStr)) cell.classList.add('is-read');
-      } else {
-        cell = document.createElement('span');
-        cell.className = 'cal-day in-month';
-      }
-      cell.textContent = d;
-      if (dateStr === todayStr) cell.classList.add('today');
-      grid.appendChild(cell);
-    }
-  }
-
-  yearSel.addEventListener('change', render);
-  monthSel.addEventListener('change', render);
-
-  prevBtn.addEventListener('click', function() {
-    var m = parseInt(monthSel.value);
-    var y = parseInt(yearSel.value);
-    if (m === 0) { monthSel.value = 11; yearSel.value = y - 1; }
-    else { monthSel.value = m - 1; }
-    render();
-  });
-
-  nextBtn.addEventListener('click', function() {
-    var m = parseInt(monthSel.value);
-    var y = parseInt(yearSel.value);
-    if (m === 11) { monthSel.value = 0; yearSel.value = y + 1; }
-    else { monthSel.value = m + 1; }
-    render();
-  });
-
-  // 全部标为已读：所有日报日期全量写入已读集
-  markAllBtn.addEventListener('click', function() {
-    if (!window.ReadState) return;
-    var set = window.ReadState.load();
-    reportSet.forEach(function(dateStr) { set.add(dateStr); });
-    window.ReadState.save(set);
-    render();
-  });
-
-  render();
-})();
-</script>
+<script defer src="{{ '/assets/index.js' | relative_url }}"></script>

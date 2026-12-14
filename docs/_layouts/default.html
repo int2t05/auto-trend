@@ -3,598 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}Auto-Trend</title>
+  {%- assign is_daily = false -%}
+  {%- if page.path contains 'daily/' -%}{%- assign is_daily = true -%}{%- endif -%}
+  {%- if is_daily -%}
+  {%- comment -%}
+    日报没有 frontmatter，标题与日期都从文件名（YYYY-MM-DD.md）取。
+    body 是去掉 Markdown 里 h1 后的正文：页面标题由下面的 report-header 给出，避免出现两个 h1。
+    ⭐ 是模型无关的固定字符，换成可排版的 ★，由样式上色。
+  {%- endcomment -%}
+  {%- assign report_date = page.name | remove: '.md' -%}
+  {%- assign daily_pages = site.pages | where_exp: "p", "p.path contains 'daily/'" | sort: "name" -%}
+  {%- for dp in daily_pages -%}
+    {%- if dp.name == page.name -%}{%- assign issue_no = forloop.index -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign body = content | split: '</h1>' | last | replace: '⭐', '<span class="star" aria-hidden="true">★</span>' -%}
+  <title>GitHub Trending 日报 · {{ report_date }} | {{ site.title }}</title>
+  <meta name="description" content="{{ body | strip_html | normalize_whitespace | truncate: 150 | escape }}">
+  {%- else -%}
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: '每日 GitHub Trending 榜单的 LLM 解读：逐个项目分析亮点、适用场景与趋势信号，并给出当天的趋势观察。' | escape }}">
+  {%- endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
-  <link rel="alternate" type="application/rss+xml" title="Auto-Trend" href="{{ '/feed.xml' | relative_url }}">
-  <script src="{{ '/read-state.js' | relative_url }}"></script>
-  <style>
-    :root {
-      --ink: #1d1d1f;
-      --body: #1d1d1f;
-      --body-muted: #6e6e73;
-      --canvas: #ffffff;
-      --canvas-parchment: #f5f5f7;
-      --primary: #0066cc;
-      --primary-on-dark: #2997ff;
-      --hairline: #d2d2d7;
-      --divider-soft: #f0f0f0;
-      --sidebar-width: 200px;
-      --toc-width: 180px;
-      --content-max: 880px;
-      --column-gap: 56px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
-      font-size: 17px;
-      font-weight: 400;
-      line-height: 1.47;
-      color: var(--body);
-      background: var(--canvas);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Header ── */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--hairline);
-      padding: 0 24px;
-      height: 52px;
-      display: flex;
-      align-items: center;
-    }
-
-    .site-header-inner {
-      max-width: calc(var(--sidebar-width) + var(--content-max) + var(--toc-width) + var(--column-gap) * 2 + 48px);
-      margin: 0 auto;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .site-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.224px;
-    }
-
-    .site-title:hover { color: var(--primary); }
-
-    .header-spacer { flex: 1; }
-
-    .header-gh-link {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--body-muted);
-      text-decoration: none;
-      letter-spacing: -0.224px;
-      transition: color 0.15s;
-    }
-
-    .header-gh-link:hover { color: var(--primary); }
-
-    /* ── Layout ── */
-    .page-wrapper {
-      max-width: calc(var(--sidebar-width) + var(--content-max) + var(--toc-width) + var(--column-gap) * 2 + 48px);
-      margin: 0 auto;
-      display: flex;
-      gap: var(--column-gap);
-      min-height: calc(100vh - 52px);
-    }
-
-    /* ── Left Sidebar ── */
-    .sidebar-left {
-      width: var(--sidebar-width);
-      flex-shrink: 0;
-      padding: 40px 0;
-      position: sticky;
-      top: 52px;
-      height: calc(100vh - 52px);
-      overflow-y: auto;
-      border-right: 1px solid var(--divider-soft);
-    }
-
-    .sidebar-left::-webkit-scrollbar { width: 4px; }
-    .sidebar-left::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 2px; }
-
-    .sidebar-nav-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--body-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0 24px 12px;
-    }
-
-    .sidebar-nav-list {
-      list-style: none;
-    }
-
-    .sidebar-nav-list li {
-      padding: 0;
-    }
-
-    .sidebar-nav-list a {
-      display: block;
-      padding: 6px 24px;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.224px;
-      border-left: 3px solid transparent;
-      transition: all 0.12s;
-    }
-
-    .sidebar-nav-list a:hover {
-      color: var(--primary);
-      background: rgba(0, 102, 204, 0.04);
-    }
-
-    .sidebar-nav-list a.active {
-      color: var(--primary);
-      font-weight: 600;
-      border-left-color: var(--primary);
-      background: rgba(0, 102, 204, 0.06);
-    }
-
-    .sidebar-nav-list a.home-link {
-      font-weight: 600;
-      font-size: 15px;
-      padding: 8px 24px;
-    }
-
-    .sidebar-divider {
-      height: 1px;
-      background: var(--divider-soft);
-      margin: 16px 24px;
-    }
-
-    /* ── Center Content ── */
-    .content-area {
-      flex: 1;
-      min-width: 0;
-      padding: 48px 56px 80px;
-    }
-
-    .content-area h1 {
-      font-size: 40px;
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .content-area h2 {
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.14;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-top: 48px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--divider-soft);
-    }
-
-    .content-area h3 {
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 1.19;
-      letter-spacing: -0.005em;
-      color: var(--ink);
-      margin-top: 32px;
-      margin-bottom: 8px;
-    }
-
-    .content-area h4 {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.24;
-      color: var(--ink);
-      margin-top: 24px;
-      margin-bottom: 8px;
-    }
-
-    .content-area p {
-      margin-bottom: 16px;
-      color: var(--body);
-    }
-
-    .content-area a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .content-area a:hover { text-decoration: underline; }
-
-    .content-area ul, .content-area ol {
-      margin-bottom: 16px;
-      padding-left: 24px;
-    }
-
-    .content-area li { margin-bottom: 6px; }
-
-    .content-area code {
-      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
-      font-size: 14px;
-      background: var(--canvas-parchment);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: var(--ink);
-    }
-
-    .content-area pre {
-      background: #1d1d1f;
-      color: #f5f5f7;
-      padding: 20px 24px;
-      border-radius: 12px;
-      overflow-x: auto;
-      margin-bottom: 16px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .content-area pre code {
-      background: none;
-      padding: 0;
-      color: inherit;
-      font-size: inherit;
-    }
-
-    .content-area blockquote {
-      border-left: 3px solid var(--primary);
-      margin: 16px 0;
-      padding: 8px 20px;
-      color: var(--body-muted);
-      background: var(--canvas-parchment);
-      border-radius: 0 8px 8px 0;
-    }
-
-    .content-area table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 16px;
-      font-size: 15px;
-    }
-
-    .content-area th {
-      text-align: left;
-      font-weight: 600;
-      color: var(--ink);
-      padding: 10px 16px;
-      border-bottom: 2px solid var(--hairline);
-    }
-
-    .content-area td {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--divider-soft);
-    }
-
-    .content-area hr {
-      border: none;
-      border-top: 1px solid var(--divider-soft);
-      margin: 40px 0;
-    }
-
-    .content-area img {
-      max-width: 100%;
-      border-radius: 8px;
-    }
-
-    /* ── Right TOC ── */
-    .sidebar-right {
-      width: var(--toc-width);
-      flex-shrink: 0;
-      padding: 40px 0;
-      position: sticky;
-      top: 52px;
-      height: calc(100vh - 52px);
-      overflow-y: auto;
-      border-left: 1px solid var(--divider-soft);
-    }
-
-    .sidebar-right::-webkit-scrollbar { width: 4px; }
-    .sidebar-right::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 2px; }
-
-    .toc-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--body-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding-bottom: 12px;
-    }
-
-    .toc-list {
-      list-style: none;
-      border-left: 1px solid var(--divider-soft);
-    }
-
-    .toc-list li { padding: 0; }
-
-    .toc-list a {
-      display: block;
-      padding: 5px 0 5px 16px;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--body-muted);
-      text-decoration: none;
-      letter-spacing: -0.12px;
-      border-left: 2px solid transparent;
-      margin-left: -1px;
-      transition: all 0.12s;
-    }
-
-    .toc-list a:hover {
-      color: var(--ink);
-    }
-
-    .toc-list a.toc-h2 { padding-left: 16px; }
-    .toc-list a.toc-h3 { padding-left: 28px; font-size: 12px; }
-
-    .toc-list a.active {
-      color: var(--primary);
-      border-left-color: var(--primary);
-      font-weight: 500;
-    }
-
-    /* ── Footer ── */
-    .site-footer {
-      border-top: 1px solid var(--divider-soft);
-      padding: 32px 24px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--body-muted);
-      letter-spacing: -0.12px;
-      background: var(--canvas-parchment);
-    }
-
-    .site-footer a {
-      color: var(--body-muted);
-      text-decoration: none;
-    }
-
-    .site-footer a:hover { color: var(--primary); }
-
-    /* ── 日报页已读切换按钮 ── */
-    .read-toggle-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 8px;
-    }
-
-    .read-toggle {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: -0.12px;
-      color: var(--primary);
-      background: var(--canvas);
-      border: 1px solid var(--hairline);
-      border-radius: 980px;
-      padding: 5px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .read-toggle:hover {
-      border-color: var(--primary);
-      background: rgba(0, 102, 204, 0.04);
-    }
-
-    .read-toggle.is-read {
-      color: var(--body-muted);
-      background: var(--canvas-parchment);
-      border-color: var(--canvas-parchment);
-    }
-
-    .read-toggle.is-read:hover {
-      color: var(--ink);
-      border-color: var(--hairline);
-    }
-
-    /* ── Empty State ── */
-    .sidebar-empty {
-      padding: 0 24px;
-      font-size: 13px;
-      color: var(--body-muted);
-      font-style: italic;
-      letter-spacing: -0.12px;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 1200px) {
-      .sidebar-right { display: none; }
-      :root { --toc-width: 0px; }
-    }
-
-    @media (max-width: 900px) {
-      .sidebar-left {
-        display: none;
-      }
-      :root { --sidebar-width: 0px; }
-      .content-area {
-        padding: 32px 24px 64px;
-      }
-      .content-area h1 { font-size: 34px; }
-    }
-
-    @media (max-width: 480px) {
-      .content-area h1 { font-size: 28px; }
-      .content-area h2 { font-size: 24px; }
-      .site-header { padding: 0 16px; }
-    }
-  </style>
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script defer src="{{ '/read-state.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
 </head>
-<body>
+<body{% if is_daily %} class="page-report"{% else %} class="page-index"{% endif %}>
   <header class="site-header">
     <div class="site-header-inner">
-      <a href="{{ '/' | relative_url }}" class="site-title">{{ site.title }}</a>
-      <span class="header-spacer"></span>
-      <a href="https://github.com/int2t05/auto-trend" class="header-gh-link">GitHub</a>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg class="brand-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <rect x="1" y="10" width="3.2" height="5" rx="0.8" fill="currentColor"/>
+          <rect x="6.4" y="6.5" width="3.2" height="8.5" rx="0.8" fill="currentColor"/>
+          <rect x="11.8" y="2" width="3.2" height="13" rx="0.8" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>日报索引</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="https://github.com/int2t05/auto-trend" rel="noopener">GitHub</a>
+      </nav>
     </div>
   </header>
 
-  <div class="page-wrapper">
-    <!-- Left Sidebar: Navigation -->
-    <aside class="sidebar-left">
-      <div class="sidebar-nav-title">导航</div>
-      <ul class="sidebar-nav-list">
-        <li><a href="{{ '/' | relative_url }}" class="home-link{% if page.url == '/' %} active{% endif %}">日报索引</a></li>
+  {%- if is_daily -%}
+  {%- assign month_prefix = report_date | slice: 0, 7 -%}
+  {%- assign month_pages = daily_pages | where_exp: "p", "p.name contains month_prefix" | reverse -%}
+  <div class="report-shell">
+    <aside class="rail rail-left" aria-label="当月日报">
+      <a class="rail-home" href="{{ '/' | relative_url }}">日报索引</a>
+      <p class="rail-title">{{ month_prefix | replace: '-', ' 年 ' }} 月</p>
+      <ul class="rail-list">
+        {%- for mp in month_pages -%}
+        {%- assign mp_date = mp.name | remove: '.md' -%}
+        <li><a href="{{ mp.url | relative_url }}" data-date="{{ mp_date }}"{% if mp.url == page.url %} class="is-current" aria-current="page"{% endif %}>{{ mp_date | slice: 5, 5 }}</a></li>
+        {%- endfor -%}
       </ul>
-      <div class="sidebar-divider"></div>
-      <div class="sidebar-nav-title">日报列表</div>
-      <!-- 日报页取当前日报所属月份；索引页回退到构建月 -->
-      {% if page.path contains 'daily/' %}
-      {% assign current_month = page.name | slice: 0, 7 %}
-      {% else %}
-      {% assign current_month = site.time | date: "%Y-%m" %}
-      {% endif %}
-      {% assign daily_pages = site.pages | where_exp: "p", "p.path contains 'daily/'" | where_exp: "p", "p.path contains current_month" | sort: "path" | reverse %}
-      {% if daily_pages.size > 0 %}
-      <ul class="sidebar-nav-list">
-        {% for dp in daily_pages %}
-        <li><a href="{{ dp.url | relative_url }}"{% if page.url == dp.url %} class="active"{% endif %}>{{ dp.title | default: dp.name | replace: '.md', '' }}</a></li>
-        {% endfor %}
-      </ul>
-      {% else %}
-      <div class="sidebar-empty">日报将在 CI 运行后出现</div>
-      {% endif %}
     </aside>
 
-    <!-- Center Content -->
-    <main class="content-area">
-      {% if page.url contains '/daily/' %}
-      <div class="read-toggle-row">
-        <button class="read-toggle" id="read-toggle" type="button">标记已读</button>
-      </div>
-      {% endif %}
-      {{ content }}
+    <main class="report-main">
+      <header class="report-header">
+        <div class="report-header-top">
+          <p class="report-kicker">GitHub Trending 日报</p>
+          <button class="read-toggle" id="read-toggle" type="button" aria-pressed="false">标记已读</button>
+        </div>
+        <h1 class="report-title">{{ report_date }}</h1>
+        <p class="report-meta">{% include weekday.liquid day=report_date %} · 第 {{ issue_no }} 期</p>
+      </header>
+
+      <div class="report-body" id="report-body">{{ body }}</div>
+
+      <nav class="report-pager" aria-label="相邻日报">
+        {%- if issue_no > 1 -%}
+        {%- assign prev_index = issue_no | minus: 2 -%}
+        {%- assign prev_page = daily_pages[prev_index] -%}
+        {%- assign prev_date = prev_page.name | remove: '.md' -%}
+        <a class="pager-link pager-prev" href="{{ prev_page.url | relative_url }}" rel="prev"><span class="pager-label">上一期</span><time class="pager-date" datetime="{{ prev_date }}">{{ prev_date }}</time></a>
+        {%- endif -%}
+        {%- assign next_page = daily_pages[issue_no] -%}
+        {%- if next_page -%}
+        {%- assign next_date = next_page.name | remove: '.md' -%}
+        <a class="pager-link pager-next" href="{{ next_page.url | relative_url }}" rel="next"><span class="pager-label">下一期</span><time class="pager-date" datetime="{{ next_date }}">{{ next_date }}</time></a>
+        {%- endif -%}
+      </nav>
     </main>
 
-    <!-- Right TOC Sidebar -->
-    <aside class="sidebar-right">
-      <div class="toc-title">本页大纲</div>
-      <nav>
+    <aside class="rail rail-right" aria-label="本页大纲">
+      <details class="toc" id="toc" open>
+        <summary class="rail-title">本页大纲</summary>
         <ul class="toc-list" id="toc-list"></ul>
-      </nav>
+      </details>
     </aside>
   </div>
+  {%- else -%}
+  <main class="index-main">
+    {{ content }}
+  </main>
+  {%- endif %}
 
   <footer class="site-footer">
-    <p>由 <a href="https://github.com/int2t05/auto-trend">Auto-Trend</a> 自动生成 &mdash; 每日 GitHub Trending 项目分析日报</p>
+    <p>{{ site.title }} · 每日 GitHub Trending 项目分析</p>
+    <p><a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="https://github.com/int2t05/auto-trend" rel="noopener">GitHub</a></p>
   </footer>
-
-  <script>
-  (function() {
-    var content = document.querySelector('.content-area');
-    var tocList = document.getElementById('toc-list');
-    if (!content || !tocList) return;
-
-    var headings = content.querySelectorAll('h1, h2, h3');
-    if (headings.length === 0) {
-      tocList.parentElement.style.display = 'none';
-      return;
-    }
-
-    var items = [];
-    headings.forEach(function(h, i) {
-      var tag = h.tagName.toLowerCase();
-      if (!h.id) { h.id = 'heading-' + i; }
-      items.push({
-        id: h.id,
-        text: h.textContent,
-        level: tag === 'h1' ? 1 : tag === 'h2' ? 2 : 3,
-        el: h
-      });
-    });
-
-    // Skip if only one h1 and nothing else
-    if (items.length <= 1) {
-      tocList.parentElement.style.display = 'none';
-      return;
-    }
-
-    items.forEach(function(item) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + item.id;
-      a.textContent = item.text;
-      a.className = 'toc-h' + item.level;
-      a.addEventListener('click', function(e) {
-        e.preventDefault();
-        item.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', '#' + item.id);
-      });
-      li.appendChild(a);
-      tocList.appendChild(li);
-    });
-
-    // Active TOC highlighting on scroll
-    var tocLinks = tocList.querySelectorAll('a');
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          tocLinks.forEach(function(a) {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: '-80px 0px -80% 0px' });
-
-    items.forEach(function(item) { observer.observe(item.el); });
-  })();
-  </script>
-  <script>
-  // 日报内容外链（项目名等）在新标签页打开，保留当前索引页
-  (function() {
-    var content = document.querySelector('.content-area');
-    if (!content) return;
-    content.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(function(a) {
-      if (a.origin !== location.origin) {
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-      }
-    });
-  })();
-  </script>
-  {% if page.url contains '/daily/' %}
-  <script>
-  // 日报页已读切换：日期取自 URL，不解析标题文本
-  (function() {
-    var btn = document.getElementById('read-toggle');
-    if (!btn || !window.ReadState) return;
-
-    var match = location.pathname.match(/\/daily\/(\d{4}-\d{2}-\d{2})/);
-    if (!match) return;
-    var dateStr = match[1];
-
-    // 按已读状态刷新按钮文案与样式
-    function paint(isRead) {
-      btn.textContent = isRead ? '已读 ✓' : '标记已读';
-      btn.classList.toggle('is-read', isRead);
-    }
-
-    paint(window.ReadState.load().has(dateStr));
-
-    btn.addEventListener('click', function() {
-      paint(window.ReadState.toggle(dateStr));
-    });
-  })();
-  </script>
-  {% endif %}
 </body>
 </html>

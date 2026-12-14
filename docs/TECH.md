@@ -3,7 +3,7 @@
 ## 架构总览
 
 ```
-GitHub Actions cron (UTC 00:17)
+GitHub Actions cron（主窗口 UTC 00:17，另有两个兜底窗口）
   │
   ├─ 1. history.load_recent_repo_names() 读取前 7 天日报中的项目
   ├─ 2. fetcher.fetch_trending_repos()   抓 GitHub Trending 页面 HTML
@@ -14,14 +14,15 @@ GitHub Actions cron (UTC 00:17)
   │
   ├─ 6. renderer.render_daily_report()   新项目置顶、近期重复项目置底
   ├─ 7. rss.render_rss_feed()            扫描 docs/daily/*.md 生成 RSS feed（每份日报一条 item）
-  ├─ 8. verify_report.verify_report()    结构完整性校验，拦截 LLM 截断
+  ├─ 8. index_data.render_index_data()   扫描 docs/daily/*.md 重建首页索引数据 docs/_data/reports.json
+  ├─ 9. verify_report.verify_report()    结构完整性校验，拦截 LLM 截断
   │
-  └─ 9. git add + commit + push  →  GitHub Pages 自动发布
+  └─ 10. git add + commit + push  →  GitHub Pages 自动发布
 ```
 
 薄层设计，零数据库，零后端服务。整个 pipeline 由 GitHub Actions 驱动，一个 Python 脚本跑完全程。站点本身作为一个纯 GitHub Trending 分析的 RSS 源（`/feed.xml`）。
 
-前端为纯静态页（Jekyll 渲染 `docs/`），无构建步骤。已读标记（`docs/read-state.js`）存于浏览器 localStorage（键 `auto-trend-read`），日报页提供已读/未读切换，索引日历弱化已读日期并提供"全部标为已读"；状态仅本设备生效，不同步。
+前端为纯静态页（Jekyll 渲染 `docs/`），无构建步骤，详见「前端」一节。
 
 ## 技术栈
 
@@ -112,12 +113,16 @@ GIT_USER_EMAIL   = <name>@users.noreply.github.com   # 可选，CI git 提交身
 ```
 # GitHub Trending 日报 · YYYY-MM-DD
 
-## 概览          ← 项目统计 + 语言分布 + LLM 趋势总结
+## 概览          ← 项目统计 + 语言分布（两段）
+
+## 趋势观察       ← LLM 跨项目趋势判断，全文只出现一次
+
+## 今日榜单       ← Markdown 表格：# / 项目 / 语言 / 今日新增 / 总星数，顺序与详情一致
 
 ## 项目详情       ← 新项目在前、近 7 天重复项目在后，组内按当日新增 Star 降序
-
-## 趋势观察       ← LLM 跨项目趋势判断
 ```
+
+趋势观察放在榜单之前：先给判断，再给数据。表格单元格沿用纯文本转义，并额外转义竖线；语言缺失时显示 `—`。
 
 每个项目头部展示当日新增与总星数：
 ```
@@ -136,28 +141,63 @@ GIT_USER_EMAIL   = <name>@users.noreply.github.com   # 可选，CI git 提交身
 - 按日期降序排列（最新在前）
 - 每次生成时全量扫描，无状态累积
 
-### 7. `scripts/verify_report.py`
+### 7. `scripts/index_data.py`
+
+**职责**：扫描 `docs/daily/*.md`，生成首页索引数据 `docs/_data/reports.json`。纯函数，无副作用。
+
+- `build_report_index(daily_dir)` — 每份日报解析为 `{date, count, languages, excerpt}`，按日期降序：
+  - `count`：项目小节（`### [`）数
+  - `languages`：概览里「主要语言分布」一行，最多 5 种
+  - `excerpt`：趋势观察首段；旧日报没有该小节时回退到概览里的观察段落。截到 110 字以内，优先在句末标点收尾，硬截时不切断英文单词
+- `render_index_data(daily_dir)` — 渲染 JSON 文本，每期一行，便于 diff；日报不变则文件不变
+
+`docs/_data/` 是 Jekyll 的数据目录，不会发布到站点。首页在 Pages 构建期读取：日期列表以 `site.pages` 为准，这份数据只补充篇数、语言与摘要；文件缺失或落后时首页退化为只显示日期。
+
+### 8. `scripts/verify_report.py`
 
 **职责**：生成后结构完整性校验，拦截 LLM 截断。轻量：只查结构，不查内容质量。
 
-4 项检查：
-1. `## 趋势观察` 段存在且后随内容 ≥50 字符
+4 项检查（按小节定位，不依赖小节先后顺序，新旧两种日报结构都适用）：
+1. `## 趋势观察` 小节存在且正文 ≥50 字符
 2. 代码块（``` ）配对闭合
-3. 每个 `### [repo]` 小节有 summary（`>` 开头行），缺失率 ≤20%
-4. 结尾收束（句号/问号/感叹号/分割线收尾）
+3. `## 项目详情` 小节里每个 `### [repo]` 有 summary（`>` 开头行），缺失率 ≤20%
+4. 趋势观察结尾收束（句号/问号/感叹号/分割线收尾）
 
-### 8. `scripts/main.py`
+### 9. `scripts/main.py`
 
 **职责**：编排整个 pipeline。
 
 - 支持命令行指定日期：`python scripts/main.py 2026-05-20`
 - 默认取 UTC 当天日期
 - 从日报日期前 7 天的 Markdown 项目标题读取历史集合，并传给 renderer 排序
+- 生成日报后依次写出 `docs/feed.xml` 与 `docs/_data/reports.json`，CI 下三者一并提交
 - `CI` 环境变量控制是否执行 git commit/push（本地运行不 push）
 - 每个项目分析失败重试 3 次（`MAX_ANALYSIS_ATTEMPTS`），全失败则用 FALLBACK dict 兜底
 - 整个 pipeline 最多重跑 3 次（`MAX_PIPELINE_ATTEMPTS`），由 `verify_report` 校验失败或 `run_pipeline` 运行时异常触发
 - 单项目分析失败不阻塞全局趋势总结
 - git 提交身份：`GIT_USER_NAME`/`GIT_USER_EMAIL` 显式设置优先，CI 缺省回退 `GITHUB_ACTOR` 的 noreply 地址，均未设置（本地开发）则沿用本地 git 已有身份
+
+## 前端
+
+纯静态：Jekyll 渲染 `docs/`，样式与脚本是普通静态文件，无构建步骤、无第三方库。
+
+**设计系统**：独立的蓝白简洁风。白底 `#ffffff`、近黑文字 `#1d1d1f`、蓝色 `#0066cc` 为唯一强调色（今日新增星数、当前项、链接、未读日期）；浅灰 `#f5f5f7` 做弱填充，细线 `#d2d2d7` / `#f0f0f0` 分层，首页三块内容用一层很轻的阴影。全站系统无衬线字体，数字用等宽数字（`tabular-nums`），只有行内代码用等宽字体。没有深色模式。全部色值集中在 `docs/assets/site.css` 顶部的令牌里。
+
+| 文件 | 职责 |
+|------|------|
+| `docs/_layouts/default.html` | 页面外壳：页首、页脚；日报页的三栏骨架（当月日报 / 正文 / 大纲）、标题区、上下期导航；`<head>` 里的标题与描述 |
+| `docs/index.html` | 首页：最新一期、日历、近期日报 |
+| `docs/_includes/weekday.liquid` | 日期 → 星期 |
+| `docs/assets/site.css` | 全部样式 |
+| `docs/assets/site.js` | 日报页大纲、已读标记、外链新窗口 |
+| `docs/assets/index.js` | 首页日历 |
+| `docs/read-state.js` | 已读状态（localStorage 单一来源，键 `auto-trend-read`） |
+
+日报页的标题、日期、期号由模板从文件名（`YYYY-MM-DD.md`）得出，Markdown 里的 h1 不再输出。⭐ 在模板里统一换成 `★`，由样式上色。旧日报没有榜单表格、趋势观察在文末，页面按同一套样式照常显示。
+
+- **大纲**：由正文 h2/h3 生成，滚动时高亮当前小节；宽屏常驻右栏，窄屏是正文顶部的折叠块
+- **已读**：日报页按钮切换；左栏、首页日历与近期列表同步弱化已读日期；首页「全部标为已读」一次写全
+- **降级**：无 JS 时日报正文、上下期导航、首页最新一期与近期列表仍由服务端渲染；日历与大纲为空
 
 ## 数据流
 
@@ -189,6 +229,9 @@ render_daily_report(repos, analyses, trend_summary, recent_repo_names)
 render_rss_feed(daily_dir)
   → 扫描 docs/daily/*.md 生成 RSS XML (docs/feed.xml)
 
+render_index_data(daily_dir)
+  → 扫描 docs/daily/*.md 生成首页索引数据 (docs/_data/reports.json)
+
 verify_report(report_path)
   → 结构校验通过 → git commit + push
   → 校验失败 → 重跑 pipeline（最多 3 次）
@@ -210,16 +253,18 @@ verify_report(report_path)
 
 ## 测试
 
-27 个测试覆盖所有模块：
+50 个测试覆盖所有模块：
 
 | 模块 | 测试数 | 策略 |
 |------|--------|------|
 | config | 5 | monkeypatch 环境变量（含 git 身份解析：显式环境变量与 GITHUB_ACTOR 回退） |
 | fetcher | 5 | 1 个纯函数测试 + 4 个 mock httpx（README 抓取、总星数补全） |
 | analyzer | 8 | mock OpenAI client + `_normalize_analysis` 类型规整测试 |
-| renderer | 3 | 纯函数，验证 section、排序、语言分布 |
+| renderer | 9 | 纯函数，验证 section、排序、语言分布、榜单表格与转义 |
 | rss | 4 | 纯函数，验证 XML 结构、日期降序、跳过非日报文件、空目录 |
-| main | 2 | mock run_pipeline，验证异常重试与恢复 |
+| index_data | 7 | 纯函数，验证新旧格式解析、摘要截断、JSON 输出 |
+| verify_report | 9 | 纯函数，新旧两种日报结构与各类截断形态 |
+| main | 3 | mock run_pipeline，验证异常重试、恢复与退避 |
 
 ```bash
 LLM_API_KEY=sk-test pytest tests/ -v
@@ -240,7 +285,7 @@ python scripts/main.py
 ## CI/CD
 
 `.github/workflows/daily.yml`：
-- **触发**：UTC 00:17 cron + workflow_dispatch（手动触发）
+- **触发**：三个 cron 窗口——UTC 00:17（北京 08:17，主窗口）、04:43、11:23（兜底）；另有 workflow_dispatch（手动触发，可指定日期）。兜底窗口运行时若当天日报已存在则直接跳过
 - **超时**：100 分钟
 - **Secrets**：`LLM_API_KEY`（必填）、`LLM_BASE_URL`、`LLM_MODEL`、`DAILY_REPO_LIMIT`、`GITHUB_TOKEN`
 
@@ -254,12 +299,15 @@ python scripts/main.py
 
 | 模块 | 行数 |
 |------|------|
-| config.py | 14 |
-| fetcher.py | 89 |
-| analyzer.py | 127 |
-| history.py | 20 |
-| renderer.py | 135 |
-| rss.py | 69 |
-| verify_report.py | 71 |
-| main.py | 185 |
-| **总计** | **710** |
+| config.py | 17 |
+| fetcher.py | 114 |
+| analyzer.py | 144 |
+| history.py | 28 |
+| renderer.py | 187 |
+| rss.py | 82 |
+| index_data.py | 119 |
+| verify_report.py | 98 |
+| main.py | 225 |
+| **总计** | **1014** |
+
+前端：`site.css` 1118 行、`site.js` 153 行、`index.js` 121 行、`default.html` 125 行、`index.html` 80 行。

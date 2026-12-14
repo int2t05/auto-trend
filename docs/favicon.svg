@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- Grid lines suggesting data/chart -->
-  <line x1="4" y1="24" x2="28" y2="24" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
-  <line x1="4" y1="16" x2="20" y2="16" stroke="#d2d2d7" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="4" y1="8" x2="12" y2="8" stroke="#d2d2d7" stroke-width="1.5" stroke-linecap="round"/>
-
-  <!-- Upward trend line -->
-  <polyline points="6,26 16,18 24,8 28,6" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Arrow tip -->
-  <polygon points="28,4 27.2,8 30.5,6.7" fill="#1d1d1f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 蓝底、三根递增的白柱：与页首的站点标记一致 -->
+  <rect width="32" height="32" rx="7" fill="#0066cc"/>
+  <rect x="7" y="19" width="4.5" height="7" rx="1" fill="#ffffff"/>
+  <rect x="13.75" y="13.5" width="4.5" height="12.5" rx="1" fill="#ffffff"/>
+  <rect x="20.5" y="6" width="4.5" height="20" rx="1" fill="#ffffff"/>
 </svg>

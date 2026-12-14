@@ -65,13 +65,14 @@ https://<你的用户名>.github.io/auto-trend/
 ## 工作原理
 
 ```
-GitHub Actions cron (UTC 00:17)
+GitHub Actions cron（每日一次：主窗口 UTC 00:17，另有两个兜底窗口）
   → 抓取 GitHub Trending 页面 (httpx + BeautifulSoup)
   → 并发获取各项目 README (asyncio)
   → LLM 结构化分析 (JSON mode)
   → 全局趋势总结
   → 生成 Markdown 日报
   → 生成 RSS feed（每份日报一条 item）
+  → 重建首页索引数据（docs/_data/reports.json）
   → 结构完整性校验
   → git commit + push
   → GitHub Pages 自动发布
@@ -79,11 +80,11 @@ GitHub Actions cron (UTC 00:17)
 
 每个项目输出 7 个维度的分析：**一句话概括**、**亮点**、**核心功能**、**适用场景**、**竞品对比**、**成熟度评估**、**趋势信号**。
 
-日报详情会把近 7 天未出现的项目排在前面，近期重复入榜的项目放在最后；每组内仍按当日新增 Star 排序。
+日报详情会把近 7 天未出现的项目排在前面，近期重复入榜的项目放在最后；每组内仍按当日新增 Star 排序。每期日报先给统计与趋势观察，再给当日榜单表格，最后是逐个项目详情。
 
 站点本身作为一个 RSS 源（`/feed.xml`），提供可订阅的 RSS 链接，每份日报对应一条 item。
 
-站点还支持已读标记：日报页可一键切换已读/未读，索引日历弱化已读日期（状态存于浏览器 localStorage，仅本设备生效）。
+站点是纯静态 Jekyll 页面，无构建步骤：首页展示最新一期、月历与近期摘要；日报页带目录与上下期导航。站点还支持已读标记：日报页可一键切换已读/未读，索引日历弱化已读日期（状态存于浏览器 localStorage，仅本设备生效）。
 
 ## 本地运行
 
@@ -126,12 +127,16 @@ auto-trend/
 │   ├── analyzer.py                # LLM 分析 (OpenAI SDK)
 │   ├── renderer.py                # Markdown 报告生成
 │   ├── rss.py                     # RSS 2.0 feed 生成
+│   ├── index_data.py              # 首页索引数据生成
 │   └── verify_report.py           # 生成后结构校验
 ├── prompts/analysis.md            # LLM 系统提示
 ├── tests/                         # pytest 单元测试
 ├── e2e/                           # Playwright E2E 测试
 ├── docs/                          # GitHub Pages (Jekyll)
-│   ├── _layouts/default.html      # Apple 风格三栏布局
+│   ├── _layouts/default.html      # 页面外壳（日报页 / 首页）
+│   ├── _includes/weekday.liquid   # 日期 → 星期
+│   ├── _data/reports.json         # 生成的索引数据（不发布）
+│   ├── assets/                    # site.css、site.js、index.js
 │   ├── daily/                     # 生成的日报
 │   ├── feed.xml                   # 生成的 RSS feed
 │   ├── index.html                 # 日报索引

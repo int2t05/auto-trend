@@ -17,6 +17,7 @@ from scripts.config import DAILY_REPO_LIMIT, GIT_USER_EMAIL, GIT_USER_NAME
 from scripts.fetcher import fetch_trending_repos, fetch_all_readmes
 from scripts.analyzer import Analyzer, audit_analysis
 from scripts.history import load_recent_repo_names
+from scripts.index_data import render_index_data
 from scripts.renderer import render_daily_report
 from scripts.rss import render_rss_feed
 from scripts.verify_report import verify_report
@@ -24,6 +25,8 @@ from scripts.verify_report import verify_report
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 DAILY_DIR = DOCS_DIR / "daily"
+# 首页在 Pages 构建期读取的日报索引（Jekyll 的 _data 目录不会发布到站点）
+INDEX_PATH = DOCS_DIR / "_data" / "reports.json"
 
 MAX_ANALYSIS_ATTEMPTS = 3
 MAX_PIPELINE_ATTEMPTS = 3  # 生成失败后整体重跑次数（含首次）
@@ -59,7 +62,7 @@ def git_commit_and_push(report_date: date) -> None:
             check=True, cwd=REPO_ROOT,
         )
     subprocess.run(
-        ["git", "add", str(report_path), str(feed_path)],
+        ["git", "add", str(report_path), str(feed_path), str(INDEX_PATH)],
         check=True, cwd=REPO_ROOT,
     )
     result = subprocess.run(
@@ -167,6 +170,11 @@ async def run_pipeline(report_date: date) -> None:
     feed_path = DOCS_DIR / "feed.xml"
     feed_path.write_text(feed_xml, encoding="utf-8")
     print(f"[auto-trend] RSS feed written to {feed_path}")
+
+    print("[auto-trend] Rendering index data...")
+    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    INDEX_PATH.write_text(render_index_data(DAILY_DIR), encoding="utf-8")
+    print(f"[auto-trend] Index data written to {INDEX_PATH}")
 
 
 def main():

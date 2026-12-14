@@ -65,13 +65,14 @@ https://<your-username>.github.io/auto-trend/
 ## How It Works
 
 ```
-GitHub Actions cron (UTC 00:17)
+GitHub Actions cron (daily; main slot UTC 00:17, two backup slots)
   → Scrape GitHub Trending (httpx + BeautifulSoup)
   → Fetch READMEs concurrently (asyncio)
   → LLM structured analysis per repo (JSON mode)
   → Global trend summary
   → Render Markdown report
   → Generate RSS feed (one item per daily report)
+  → Rebuild index data (docs/_data/reports.json)
   → Structural verification
   → git commit + push
   → GitHub Pages auto-publish
@@ -79,11 +80,11 @@ GitHub Actions cron (UTC 00:17)
 
 Each repo is analyzed across 7 dimensions: **summary**, **highlights**, **core features**, **use cases**, **competitive comparison**, **maturity**, and **trend signal**.
 
-Report details put projects absent from the previous 7 days first and recurring projects last; each group remains sorted by today's star growth.
+Report details put projects absent from the previous 7 days first and recurring projects last; each group remains sorted by today's star growth. Each report opens with the stats and the trend observation, then a ranking table of the day, then the per-project details.
 
 The site itself serves as an RSS source (`/feed.xml`), providing a subscribable RSS link where each daily report is one item.
 
-The site also supports read marks: toggle read/unread on any report page, and the calendar index dims read dates (state lives in browser localStorage, per device).
+The site is a static Jekyll page with no build step: the index shows the latest issue, a month calendar and recent excerpts; report pages have a table of contents and previous/next issue links. Read marks are supported too: toggle read/unread on any report page, and the calendar index dims read dates (state lives in browser localStorage, per device).
 
 ## Local Dev
 
@@ -126,12 +127,16 @@ auto-trend/
 │   ├── analyzer.py                # LLM analysis (OpenAI SDK)
 │   ├── renderer.py                # Markdown report generator
 │   ├── rss.py                     # RSS 2.0 feed generator
+│   ├── index_data.py              # Index data for the home page
 │   └── verify_report.py           # Post-generation structural check
 ├── prompts/analysis.md            # LLM system prompt
 ├── tests/                         # pytest (unit)
 ├── e2e/                           # Playwright (E2E)
 ├── docs/                          # GitHub Pages (Jekyll)
-│   ├── _layouts/default.html      # Apple-style 3-col layout
+│   ├── _layouts/default.html      # Page shell (report page / index)
+│   ├── _includes/weekday.liquid   # Date → weekday helper
+│   ├── _data/reports.json         # Generated index data (not published)
+│   ├── assets/                    # site.css, site.js, index.js
 │   ├── daily/                     # Generated reports
 │   ├── feed.xml                   # Generated RSS feed
 │   ├── index.html                 # Report index

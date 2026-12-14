@@ -1,0 +1,8 @@
+{%- comment -%}
+  把 YYYY-MM-DD 换成「星期X」。
+  Liquid 的 date 过滤返回字符串，先 plus: 0 转成数字，才能按下标从数组里取值。
+  输出标签带 -}}：把文件末尾的换行一并去掉，include 不会在正文里留下空白。
+{%- endcomment -%}
+{%- assign weekday_index = include.day | date: '%w' | plus: 0 -%}
+{%- assign weekday_names = '日,一,二,三,四,五,六' | split: ',' -%}
+星期{{ weekday_names[weekday_index] -}}

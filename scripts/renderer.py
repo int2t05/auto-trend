@@ -87,6 +87,28 @@ def _render_analysis_fields(analysis: dict) -> list[str]:
     return lines
 
 
+def _table_cell(value: object) -> str:
+    """表格单元格文本：沿用纯文本转义，并额外转义会截断表格结构的竖线。"""
+    return _plain_markdown_text(value).replace("|", r"\|")
+
+
+def _render_ranking_table(repos: list[dict]) -> list[str]:
+    """渲染「今日榜单」表格，顺序与项目详情一致。"""
+    lines = [
+        "| # | 项目 | 语言 | 今日新增 | 总星数 |",
+        "|---:|:---|:---|---:|---:|",
+    ]
+    for rank, repo in enumerate(repos, start=1):
+        name = _table_cell(repo["full_name"])
+        url = _safe_markdown_url(repo.get("url"))
+        title = f"[{name}]({url})" if url else name
+        language = _table_cell(repo.get("language", "") or "") or "—"
+        today = _fmt_stars(repo.get("stars_today", 0))
+        total = _fmt_stars(repo.get("total_stars", 0))
+        lines.append(f"| {rank} | {title} | {language} | +{today} | {total} |")
+    return lines
+
+
 def _render_item(repo: dict, analysis: dict, meta_line: str) -> list[str]:
     """渲染单个项目条目，meta_line 展示语言与星数。"""
     name = _plain_markdown_text(repo["full_name"])
@@ -121,7 +143,7 @@ def render_daily_report(
 
     lines = [f"# GitHub Trending 日报 · {report_date.isoformat()}", ""]
 
-    # Overview
+    # 概览只放统计；趋势观察单独成节，同一段文字不出现两次。
     lines.append("## 概览")
     lines.append("")
     lang_counts: dict[str, int] = {}
@@ -133,10 +155,21 @@ def render_daily_report(
         f"{_plain_markdown_text(lang)}({count})" for lang, count in top_langs
     )
     lines.append(f"今日共收录 **{len(repos)}** 个 GitHub Trending 项目。")
+    lines.append("")
     if lang_summary:
+        # 空行隔开：两行各自成段，页面上可以分别排版
         lines.append(f"主要语言分布：{lang_summary}。")
+        lines.append("")
+
+    # 趋势观察放在榜单之前：先给判断，再给数据。
+    lines.append("## 趋势观察")
     lines.append("")
     lines.append(_plain_markdown_text(trend_summary))
+    lines.append("")
+
+    lines.append("## 今日榜单")
+    lines.append("")
+    lines.extend(_render_ranking_table(repos))
     lines.append("")
 
     # 项目详情按新旧分组，并在组内按当日新增 Star 降序排列。
@@ -150,11 +183,5 @@ def render_daily_report(
         lang_tag = f" `{_plain_markdown_text(lang)}`" if lang else ""
         meta_line = f"{lang_tag} ⭐ +{today} 今日新增 · {total_stars} 总星数"
         lines.extend(_render_item(repo, analysis, meta_line))
-
-    # Trend observation
-    lines.append("## 趋势观察")
-    lines.append("")
-    lines.append(_plain_markdown_text(trend_summary))
-    lines.append("")
 
     return "\n".join(lines)

@@ -176,3 +176,101 @@ def test_non_http_repository_url_is_plain_text():
 
     assert "### alice/cooltool" in report
     assert "](javascript:" not in report.lower()
+
+
+def _repo(full_name, language="Python", stars_today=100, total_stars=1000):
+    return {
+        "full_name": full_name,
+        "language": language,
+        "stars_today": stars_today,
+        "total_stars": total_stars,
+        "url": f"https://github.com/{full_name}",
+    }
+
+
+def test_trend_summary_appears_once_before_ranking():
+    """趋势观察只出现一次，且排在榜单与项目详情之前。"""
+    from scripts.renderer import render_daily_report
+
+    trend_summary = "今日趋势集中在 AI 基础设施和开发者工具两个方向。"
+    report = render_daily_report(
+        report_date=date(2026, 12, 14),
+        repos=[_repo("alice/cooltool")],
+        analyses={"alice/cooltool": {"summary": "摘要"}},
+        trend_summary=trend_summary,
+    )
+
+    assert report.count(trend_summary) == 1
+    positions = [
+        report.find("## 概览"),
+        report.find("## 趋势观察"),
+        report.find("## 今日榜单"),
+        report.find("## 项目详情"),
+    ]
+    assert -1 not in positions
+    assert positions == sorted(positions)
+
+
+def test_ranking_table_matches_detail_order():
+    """榜单表格与项目详情同序，数值与条目一致。"""
+    from scripts.renderer import render_daily_report
+
+    repos = [
+        _repo("alice/highstars", "Python", 5000, 50000),
+        _repo("bob/lowstars", "Rust", 100, 1000),
+    ]
+    analyses = {repo["full_name"]: {"summary": repo["full_name"]} for repo in repos}
+
+    report = render_daily_report(
+        report_date=date(2026, 12, 14),
+        repos=repos,
+        analyses=analyses,
+        trend_summary="test",
+    )
+
+    assert "| # | 项目 | 语言 | 今日新增 | 总星数 |" in report
+    assert "|---:|:---|:---|---:|---:|" in report
+    assert "| 1 | [alice/highstars](https://github.com/alice/highstars) | Python | +5,000 | 50,000 |" in report
+    assert "| 2 | [bob/lowstars](https://github.com/bob/lowstars) | Rust | +100 | 1,000 |" in report
+
+    table = report[report.find("## 今日榜单"):report.find("## 项目详情")]
+    assert table.find("alice/highstars") < table.find("bob/lowstars")
+
+
+def test_ranking_table_handles_missing_language_and_bad_url():
+    """缺语言显示破折号；非 HTTP 地址只出名字，不生成链接。"""
+    from scripts.renderer import render_daily_report
+
+    repos = [
+        {**_repo("alice/nolang"), "language": ""},
+        {**_repo("bob/badurl"), "url": "javascript:alert(1)"},
+    ]
+    analyses = {repo["full_name"]: {"summary": "摘要"} for repo in repos}
+
+    report = render_daily_report(
+        report_date=date(2026, 12, 14),
+        repos=repos,
+        analyses=analyses,
+        trend_summary="test",
+    )
+
+    assert "| 1 | [alice/nolang](https://github.com/alice/nolang) | — | +100 | 1,000 |" in report
+    assert "| 2 | bob/badurl | Python | +100 | 1,000 |" in report
+    assert "](javascript:" not in report.lower()
+
+
+def test_ranking_table_escapes_pipe_in_cell():
+    """单元格里的竖线被转义，不会把一行截成多列。"""
+    from scripts.renderer import render_daily_report
+
+    report = render_daily_report(
+        report_date=date(2026, 12, 14),
+        repos=[_repo("alice/cooltool", "Weird|Lang")],
+        analyses={"alice/cooltool": {"summary": "摘要"}},
+        trend_summary="test",
+    )
+
+    table = report[report.find("## 今日榜单"):report.find("## 项目详情")]
+    row = next(line for line in table.splitlines() if line.startswith("| 1 |"))
+    assert r"Weird\|Lang" in row
+    assert row.count("|") - row.count(r"\|") == 6
