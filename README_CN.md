@@ -33,7 +33,8 @@ Settings → Secrets and variables → Actions → New repository secret：
 | `LLM_BASE_URL` | API 地址（可选，默认 OpenAI） |
 | `LLM_MODEL` | 模型名称（可选，默认 `gpt-4.1-mini`） |
 | `DAILY_REPO_LIMIT` | 每日分析上限（可选，默认 `20`） |
-| `GITHUB_TOKEN` | GitHub API token（可选，提升 API 配额） |
+
+工作流会自动使用 GitHub Actions 内置的 `GITHUB_TOKEN`，无需单独配置 secret。
 
 ### 4. 启用 GitHub Pages
 
@@ -100,7 +101,7 @@ python scripts/main.py
 # 非 CI 环境不会自动 commit/push
 ```
 
-兼容 OpenAI、Anthropic、DeepSeek 及所有 OpenAI 兼容端点。
+兼容 DeepSeek 等 OpenAI 协议端点。
 
 ## 环境变量
 

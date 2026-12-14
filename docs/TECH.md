@@ -291,13 +291,12 @@ python scripts/main.py
 `.github/workflows/daily.yml`：
 - **触发**：三个 cron 窗口——UTC 00:17（北京 08:17，主窗口）、04:43、11:23（兜底）；另有 workflow_dispatch（手动触发，可指定日期）。兜底窗口运行时若当天日报已存在则直接跳过
 - **超时**：100 分钟
-- **Secrets**：`LLM_API_KEY`（必填）、`LLM_BASE_URL`、`LLM_MODEL`、`DAILY_REPO_LIMIT`、`GITHUB_TOKEN`
+- **Secrets**：`LLM_API_KEY`（必填）、`LLM_BASE_URL`、`LLM_MODEL`、`DAILY_REPO_LIMIT`；`GITHUB_TOKEN` 使用 Actions 内置 token
 
 ## 成本
 
 - GitHub Actions：每次 ~3 分钟，每月 ~90 分钟，免费额度内
-- LLM API：gpt-4.1-mini，每月 ~$3-5
-- **总计：~$3-5/月**
+- LLM API：按所选模型计费（通过 `LLM_BASE_URL` / `LLM_MODEL` 配置）
 
 ## 代码量
 

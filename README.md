@@ -33,7 +33,8 @@ Settings → Secrets and variables → Actions → New repository secret:
 | `LLM_BASE_URL` | API endpoint (optional, defaults to OpenAI) |
 | `LLM_MODEL` | Model name (optional, defaults to `gpt-4.1-mini`) |
 | `DAILY_REPO_LIMIT` | Max repos per run (optional, defaults to `20`) |
-| `GITHUB_TOKEN` | GitHub API token (optional, raises rate limit) |
+
+The workflow uses GitHub Actions' built-in `GITHUB_TOKEN` automatically; no separate secret is needed.
 
 ### 4. Enable GitHub Pages
 
@@ -100,7 +101,7 @@ python scripts/main.py
 # Non-CI environments skip git commit/push
 ```
 
-Compatible with OpenAI, Anthropic, DeepSeek, or any OpenAI-compatible endpoint.
+Works with DeepSeek and other OpenAI-compatible endpoints.
 
 ## Environment Variables
 
