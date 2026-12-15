@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 02:34:31 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:47:53 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-15</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-15.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-15.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的项目共同指向一个变化：编码代理（能读写代码并调用工具自动完成任务的 AI 程序）正在从聊天窗口下沉为可本地编排的运行层。证据一是本地插件把代理的工具输出放进沙箱（隔离运行环境）和 SQLite（轻量本地数据库）索引，只按需回传片段，覆盖 11 个代理，宣称中位节省 99.4% 字节并零遥测；另一项目把 12 种编码 Agent 接到 61 家模型提供方，并让四套 API 协议（程序间调用接口的约定）互通。代理因此不再被单一模型或云服务锁死。 证据二是经验开始可携带。OpenAI Codex 的技能目录用文件夹打包指令、脚本和资源供代理复用；Nous Research 的自我改进 Agen</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-14</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-14.html</link>
