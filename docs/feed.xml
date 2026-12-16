@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:47:53 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:47:30 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-16</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-16.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-16.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的项目共同指向一个变化：编码 Agent 正从“会写代码的模型”变成可插拔、可约束的工作流组件，证据集中在接口标准化和上下文减负两端。OpenAI 的 Codex 插件示例库用统一清单和 marketplace 把技能、MCP、命令与钩子打包；MCP（Model Context Protocol，让 Agent 调用外部工具和数据的通用接口）也出现在原生 Teams 客户端里，聊天数据落在本地 SQLite，并以内置 MCP 服务供 Agent 读取。另一类项目把方法论拆成小颗粒技能：先澄清需求、写规格和计划，再由子代理按 TDD（测试驱动开发）逐项实现和审查；也有作者把提示词文件开源，专</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-15</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-15.html</link>
