@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:47:30 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 05:59:21 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-17</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-17.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-17.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>本期榜单的共同指向，是 AI 编码代理（agent，能自主调用工具完成任务的模型程序）的接入方式正在标准化。MCP（Model Context Protocol，让代理用统一接口调用外部工具的协议）从“能不能连”变成“默认内置”：用 Rust 重写的 Teams 桌面客户端内置 MCP，让代理读取聊天并起草回复；开源 IDE Passenger 也自带 MCP 服务器，编码代理可直接驱动构建、调试与性能分析。 另一条线是打包格式。OpenAI 为 Codex 放出 plugin.json 清单示例，把技能、MCP 服务、命令和钩子封成可安装插件；有作者把需求追问、共享术语表、测试反馈环做成跨 </description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-16</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-16.html</link>
