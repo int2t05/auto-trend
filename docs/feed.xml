@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 05:59:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:31:31 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-18</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-18.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-18.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天榜单上密集出现的一类项目，指向同一个变化：编码智能体（coding agent）正从随手写提示，转向可复用、可组合的工程资产。 最直接的证据是几份“技能包”。OpenAI 的 Codex 插件示例库用统一清单把技能、MCP 工具、命令与钩子打包——MCP 是让模型安全调用外部工具的标准接口，钩子是在特定时机自动执行的脚本。Google 的 Gemini 技能包把最新 API 与最佳实践注入助手上下文，官方称接入后正确生成 API 代码的比例最高达 96%。Matt Pocock 的技能集更强调流程约束，用盘问式澄清、共享术语表和红绿重构（先写失败测试再实现）压缩模型的自由发挥，直指“氛围编</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-17</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-17.html</link>
