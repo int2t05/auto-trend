@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 05:31:31 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 05:20:57 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-19</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-19.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-19.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的榜单上，编码 Agent 的“技能包”正在从个人技巧变成可分发的基础设施。mattpocock 公开的技能集用需求追问、共享词表和红绿重构来约束代理行为；另一个项目把电影级动效短片的脚本编写、画面渲染、配乐和自检整条流水线封装成技能；还有团队把“先澄清需求、产出规格与计划、再派子代理按 TDD 逐步实现”的方法论做成可组合技能包，并能在十余种编码 Agent 工具中自动触发。这里说的编码 Agent，指能自行读写代码、执行命令的 AI 编程助手；子代理是它派生出的专职小助手；TDD 指先写失败测试、再写代码使其通过的开发方式。 更关键的信号来自分发侧。OpenAI 的 Codex 插件示</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-18</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-18.html</link>
