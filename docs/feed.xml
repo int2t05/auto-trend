@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 05:45:27 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:50:06 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-21</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-21.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-21.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的榜单指向同一方向：AI 的运行位置与治理权正从云端 API 往用户设备回移。antirez 的本地推理引擎用 SSD 流式加载（把模型权重分段从硬盘读入内存）和多机并行，让 DeepSeek V4、GLM 5.x 这类大权重模型跑在 Mac、DGX Spark、Strix Halo 等消费级硬件上；Knolo 把知识打包成可校验、可移植的知识镜像，经 MCP（模型上下文协议，模型访问外部工具与数据的标准接口）本地挂载并返回查询回执，对应可审计的 RAG（检索增强生成，先检索资料再作答）。 变化不止于模型。会议记事本直接采设备音频、笔记写入本地 SQLite；全本地语音工作台覆盖克隆、配音</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-20</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-20.html</link>
