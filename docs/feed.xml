@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 05:50:06 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:56:44 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-22</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-22.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-22.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>热榜里一个共同的信号是：编码代理（coding agent，能自主读写代码、执行命令的 AI 程序）的竞争，正从模型能力转向“可安装的能力包”。 证据集中在 SKILL.md 这类技能文件（一份 Markdown 说明，告诉代理某件事该怎么做）上：一个收录 3,899+ 技能的开源库用 AAS Core 做本地发现与计划预览；电影级动效、3D 落地页和浏览器游戏的实现方法被写成指令包，交给 Claude Code、Codex、Cursor；Scenario 的技能库则通过 Scenario MCP（模型上下文协议，让代理调用外部工具的接口标准）让代理先估价、再生成图片、视频、音频和 3D 资产</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-21</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-21.html</link>
