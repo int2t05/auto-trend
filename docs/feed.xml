@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 06:56:44 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 06:13:48 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-23</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-23.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-23.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今日榜单最集中的变化，是编码智能体的能力来源正从模型本身转向外层的 harness（脚手架，指包裹模型的调度与工具层）。谷歌把 Google Cloud 与 Gemini 的操作流程做成可安装技能；另有 3,913+ 条技能库配 AAS Core 与 MCP（模型连接外部工具与数据源的接口规范）实现本地检索与接入；设计规则、CSS 动效、游戏场景也被写成 SKILL.md 技能文件，交给多种编码代理复用。 同时，内核本身也在变小：Pi 用极简工具集加扩展与 npm 包，替代功能大而全的 agent；jcode 用共享后台进程让多个 agent 并行时更省内存；NVIDIA 的递归 harnes</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-22</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-22.html</link>
