@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 06:13:48 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:15:27 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-24</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-24.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-24.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天榜单里最集中的信号，是 AI 应用的重心正从“能不能跑”转向“能不能管”。一批项目在补同一块短板：把大模型调用变成可观测、可计费、可审计的工程系统。 证据集中在三个层次。可观测层，基于 OpenTelemetry（统一采集调用链与指标的开源标准）的 LLM 追踪评估平台，把 Prompt 版本、调用成本和模型访问权限放进同一处管理。推理层，vLLM 用 PagedAttention（把注意力键值缓存按页切分，像操作系统管内存一样复用显存）配合连续批处理，抬高自有 GPU 上的吞吐，直接压低单位 token 成本。执行层，NOCA 在隔离虚拟机里跑计算机操作 Agent，重点处理沙箱策略、凭</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-23</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-23.html</link>
