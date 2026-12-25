@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 06:15:27 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:15:33 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-25</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-25.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-25.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>本轮热榜里最集中的变化，是「技能包」正在从个人提示词技巧变成可分发、按需加载的组件。Anthropic 的 Agent Skills 示例库用 SKILL.md 加脚本和资源封装专业技能，Gemini 团队以按需注入的方式把多智能体调研、前端设计等能力注入编码助手，Google 官方则把 Google Cloud、Gemini、Genkit 的操作流程封装成可安装技能；社区侧的 194 条推理规则加 80 种 UI 风格技能包，以及支持自托管和 MCP（模型上下文协议，让助手统一接入外部工具和数据的接口）的开源提示词库，走的是同一条路线。Pi 这种最小内核加扩展包的智能体工具链，也把外挂能力当</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-24</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-24.html</link>
