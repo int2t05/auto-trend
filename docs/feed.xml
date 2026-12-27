@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 06:36:31 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 05:55:01 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-27</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-27.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-27.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天最集中的信号是编码代理正从聊天窗口搬进工程流水线本身。Anthropic 放出官方 GitHub Action，让 Claude 在 PR（拉取请求，即合并前的代码变更提案）和 Issue 里按上下文回答、审查并改代码；阿里开源的评审命令行工具用确定性流水线加 LLM 代理做逐行定位，在大改动集上保证覆盖率。两者指向同一件事：代码评审正在变成 CI（持续集成，每次提交自动触发的检查流水线）里的默认环节，而不是开发者偶尔才想起来的助手。 配套变化发生在知识供给侧。Gemini 团队开源内部 Agent 技能库，让代理按需加载深度研究、前端设计与可视化工作流，缓解提示词越写越臃肿的问题；Met</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-26</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-26.html</link>
