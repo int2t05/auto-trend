@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 05:55:01 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:47:41 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-28</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-28.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-28.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今天的榜单指向同一个变化：Agent 正在从“聊天框”走进“工具箱”和“真实设备”。一端是技能包的标准化，Google Gemini 团队开源的 Agent Skills 技能库把深度研究、前端设计、视觉叙事拆成可复用工作流；面向 LinkedIn 营销的 12 个 Claude Code / Codex 技能包、把一句话变成 2D 游戏素材的技能包，思路一致：不训练模型，而是把经验固化成可调用的步骤。另一端是环境接入的统一，MCP（模型上下文协议，让 Agent 调用外部工具的统一接口）与 CLI（命令行工具）成为标配：14 个平台的搜索与正文读取被封装后，Agent 能读到登录墙后的内容；</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-27</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-27.html</link>

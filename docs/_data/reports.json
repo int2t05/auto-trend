@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-28", "count": 13, "languages": [{"name": "Python", "count": 8}, {"name": "JavaScript", "count": 2}, {"name": "TypeScript", "count": 2}, {"name": "C++", "count": 1}], "excerpt": "今天的榜单指向同一个变化：Agent 正在从“聊天框”走进“工具箱”和“真实设备”。"},
   {"date": "2026-12-27", "count": 15, "languages": [{"name": "Python", "count": 7}, {"name": "TypeScript", "count": 4}, {"name": "JavaScript", "count": 2}, {"name": "C++", "count": 1}, {"name": "Go", "count": 1}], "excerpt": "今天最集中的信号是编码代理正从聊天窗口搬进工程流水线本身。"},
   {"date": "2026-12-26", "count": 14, "languages": [{"name": "Python", "count": 5}, {"name": "TypeScript", "count": 3}, {"name": "Go", "count": 2}, {"name": "Dart", "count": 1}, {"name": "C", "count": 1}], "excerpt": "本期趋势总结未能自动生成，请直接查看下方项目详情，了解今日技术社区的核心亮点、技术方向和动态。每个条目都包含一句话摘要、核心功能、竞品对比和趋势信号。"},
   {"date": "2026-12-25", "count": 18, "languages": [{"name": "Python", "count": 9}, {"name": "TypeScript", "count": 4}, {"name": "Rust", "count": 2}, {"name": "JavaScript", "count": 1}, {"name": "MDX", "count": 1}], "excerpt": "本轮热榜里最集中的变化，是「技能包」正在从个人提示词技巧变成可分发、按需加载的组件。"},
