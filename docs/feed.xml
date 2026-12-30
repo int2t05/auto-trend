@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:17:23 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:38:20 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2026-12-30</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2026-12-30.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2026-12-30.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>今日榜单最集中的信号，是 Agent 的竞争力正从模型能力转向可复用的“技能包”。技能包是一组可被编码 Agent 按需加载的 Markdown 指令与脚本。三个项目分别覆盖不同层面：一个把一句需求变成分层可动的 2D 角色、招式与可玩小游戏；一个要求 Agent 动手前先盘问需求、沉淀项目共享词汇表、补上测试反馈回路；还有一个给界面改写配上 24 个命令和 63 条不调用大模型的确定性规则检测器，在收工前抓出千篇一律的 AI 界面。与之呼应的是“手脚”与“记忆”的基础设施化。RAGFlow 从检索增强生成（RAG，先查资料再作答）引擎转型为 Agent 原生数据库，核心是模板化分块与多步检索</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-29</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-29.html</link>
