@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:33:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:03:12 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2027-01-01</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2027-01-01.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2027-01-01.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>今天的热点集中在一个方向：Agent 正从一次性提示词，转向可复用技能和可验证的执行基础设施。两个技能类项目把编码 Agent 的操作经验写成可编辑文件，用追问、共享术语表和红绿测试循环（先写失败测试再改到通过）减少返工；字节开源的超级智能体运行时把沙箱、记忆、技能和子智能体打包，承接分钟到小时级任务。 与此同时，Hatchet 用 Go 和 Postgres 做持久化工作流（长任务失败后可重试、续跑并保留状态），让 Agent 执行更可靠、可观测；Keygraph 的渗透测试 Agent 只报告带 PoC（可复现的漏洞利用样例）的漏洞；MinerU 和网页转 Markdown 工具则为 Ag</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2026-12-31</title>
       <link>https://int2t05.github.io/auto-trend/daily/2026-12-31.html</link>
