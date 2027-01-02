@@ -5,7 +5,14 @@
     <link>https://int2t05.github.io/auto-trend/</link>
     <description>每日 GitHub Trending 项目 LLM 深度分析</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:03:12 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:33:52 GMT</lastBuildDate>
+    <item>
+      <title>GitHub Trending 日报 · 2027-01-02</title>
+      <link>https://int2t05.github.io/auto-trend/daily/2027-01-02.html</link>
+      <guid isPermaLink="true">https://int2t05.github.io/auto-trend/daily/2027-01-02.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>今天的热点里有一个共同方向：AI Agent 正从“能演示”转向“能交付”，围绕它长出一层工程化配套。证据来自几条并行的项目：作者自用的编码 Agent 技能集把追问式需求对齐、共享语言文档和 TDD（测试驱动开发，先写失败测试再写实现）做成固定闭环；另一个框架专门评测 Agent 技能与插件，做质量门禁、安全扫描、harness（运行代理的宿主环境）兼容检查与语义重叠检测，并输出可复用的 CI 模板。React Bits 接入 MCP（模型上下文协议，让编码代理统一检索和调用外部工具），代理可直接查找并安装组件；AI 渗透测试代理先读源码找攻击面，只把真正跑通的漏洞写进报告；后台任务编排引擎</description>
+    </item>
     <item>
       <title>GitHub Trending 日报 · 2027-01-01</title>
       <link>https://int2t05.github.io/auto-trend/daily/2027-01-01.html</link>
